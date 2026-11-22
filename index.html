@@ -773,54 +773,387 @@
       animation: bounceArrow 1.5s infinite ease-in-out;
     }
 
-    .pulse-marker {
-      animation: pulseMarker 1.5s infinite;
-      transform-origin: center;
+    /* ═══════════════════════════════════════════════════════════════════
+       PARCHMENT SCROLL & LAUREL WREATH JOURNEY BADGES (DELUXE)
+       ═══════════════════════════════════════════════════════════════════ */
+    .map-journey-badge {
+      transition: filter 0.25s ease;
+      user-select: none;
+    }
+    .map-journey-badge.unlocked {
+      cursor: pointer;
+    }
+    .map-journey-badge.unlocked:hover {
+      filter: brightness(1.15) drop-shadow(0 0 16px rgba(254, 215, 68, 0.9));
+    }
+    .map-journey-badge.locked {
+      cursor: not-allowed;
+    }
+    .map-journey-badge.locked:hover {
+      filter: brightness(1.06);
     }
 
-    @keyframes pulseMarker {
+    /* 1. Pure Gentle Small Hover (Strictly Vertical Up & Down, ZERO Side-to-Side / Zero Rotation) */
+    @keyframes badgeSmallHover {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3.5px);
+      }
+    }
+    .map-journey-badge.unlocked .badge-floating-group {
+      animation: badgeSmallHover 3.2s ease-in-out infinite;
+    }
+    .map-journey-badge.locked .badge-floating-group {
+      animation: badgeSmallHover 4.0s ease-in-out infinite;
+    }
 
-      0%,
+    /* 2. Ambient Twinkling Sparkle Stars (Calm Opacity Pulse Only, Zero Rotation) */
+    @keyframes starGlowPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .map-journey-badge .sparkle-star-1 {
+      animation: starGlowPulse 2.6s ease-in-out infinite;
+    }
+    .map-journey-badge .sparkle-star-2 {
+      animation: starGlowPulse 2.6s ease-in-out infinite 1.3s;
+    }
+
+    /* 3. Padlock Spring Wobble Reaction (When clicked while locked) */
+    @keyframes padlockWobbleSpring {
+      0%, 100% { transform: translate(25px, 8px) rotate(14deg); }
+      15% { transform: translate(25px, 6px) rotate(0deg); }
+      30% { transform: translate(25px, 10px) rotate(26deg); }
+      45% { transform: translate(25px, 7px) rotate(6deg); }
+      60% { transform: translate(25px, 9px) rotate(20deg); }
+      75% { transform: translate(25px, 8px) rotate(11deg); }
+      88% { transform: translate(25px, 8px) rotate(16deg); }
+    }
+    .badge-lock-wobble {
+      animation: padlockWobbleSpring 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    /* 5. ─── LEVEL UNLOCK CELEBRATION ANIMATIONS ─── */
+    /* Padlock mechanical anticipation micro-jiggle (key turning in tumbler) */
+    @keyframes unlockPadlockJiggle {
+      0% { transform: translate(25px, 8px) rotate(14deg); }
+      20% { transform: translate(24.5px, 7.5px) rotate(11deg) scale(1.02); }
+      45% { transform: translate(25.5px, 8.5px) rotate(17deg) scale(1.03); }
+      70% { transform: translate(24.8px, 7.8px) rotate(12deg) scale(1.01); }
+      100% { transform: translate(25px, 8px) rotate(14deg) scale(1); }
+    }
+    .badge-lock-jiggle {
+      animation: unlockPadlockJiggle 0.14s ease-in-out forwards;
+    }
+
+    /* Shackle pops open with crisp mechanical spring & overshoot */
+    @keyframes unlockShacklePop {
+      0% { transform: translateY(0) rotate(0deg); }
+      28% { transform: translateY(-11px) rotate(0deg); }
+      65% { transform: translateY(-11px) rotate(-36deg); }
+      85% { transform: translateY(-10.5px) rotate(-31deg); }
+      100% { transform: translateY(-11px) rotate(-34deg); }
+    }
+    .badge-shackle-unlocking {
+      animation: unlockShacklePop 0.48s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+      transform-origin: -7.5px -4px;
+    }
+
+    /* Lock body subtle recoil when shackle snaps open */
+    @keyframes unlockPadlockRecoil {
+      0% { transform: translate(25px, 8px) rotate(14deg); }
+      25% { transform: translate(25px, 11px) rotate(16deg); }
+      60% { transform: translate(25px, 7.5px) rotate(13deg); }
+      100% { transform: translate(25px, 8px) rotate(14deg); }
+    }
+    .badge-lock-recoil {
+      animation: unlockPadlockRecoil 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    /* Expanding golden shockwave ring from the keyhole */
+    @keyframes unlockShockwaveExpand {
+      0% {
+        r: 2px;
+        stroke-width: 3.5px;
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #FFF9C4);
+      }
+      40% {
+        stroke-width: 2.2px;
+        opacity: 0.95;
+        filter: drop-shadow(0 0 12px #FFE082);
+      }
       100% {
-        transform: scale(1);
+        r: 46px;
+        stroke-width: 0.5px;
+        opacity: 0;
+        filter: drop-shadow(0 0 18px #FFD700);
+      }
+    }
+    .unlock-shockwave-ring {
+      animation: unlockShockwaveExpand 0.7s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    /* Keyhole diamond star glint flash */
+    @keyframes unlockKeyholeStarGlint {
+      0% { transform: translate(0, 5px) scale(0) rotate(0deg); opacity: 0; }
+      30% { transform: translate(0, 5px) scale(1.6) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 10px #FFFFFF); }
+      100% { transform: translate(0, 5px) scale(0) rotate(90deg); opacity: 0; }
+    }
+    .unlock-keyhole-star {
+      animation: unlockKeyholeStarGlint 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Padlock ascends weightlessly with golden aura & dissolves into stardust */
+    @keyframes unlockPadlockAscendAndGlow {
+      0% {
+        opacity: 1;
+        transform: translate(25px, 8px) rotate(14deg) scale(1);
+        filter: drop-shadow(0 0 10px #FFD700);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(25px, -6px) rotate(8deg) scale(1.18);
+        filter: drop-shadow(0 0 25px #FFF9C4) drop-shadow(0 0 12px #FFD700) brightness(1.35);
+      }
+      65% {
+        opacity: 0.75;
+        transform: translate(25px, -18px) rotate(4deg) scale(1.05);
+        filter: drop-shadow(0 0 20px #FFE082) brightness(1.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(25px, -32px) rotate(0deg) scale(0.6);
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0));
+      }
+    }
+    .badge-lock-dissolving {
+      animation: unlockPadlockAscendAndGlow 1.25s cubic-bezier(0.2, 0.8, 0.25, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    /* Badge celebratory elevation & dissolution into sun rays on unlock */
+    @keyframes badgeUnlockAscendAndFade {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 5px rgba(0,0,0,0.65));
+      }
+      22% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.15);
+        filter: drop-shadow(0 0 32px rgba(254, 215, 68, 0.95)) brightness(1.3);
+      }
+      55% {
+        opacity: 0.75;
+        transform: translateY(-18px) scale(1.05);
+        filter: drop-shadow(0 0 24px rgba(254, 215, 68, 0.8)) brightness(1.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.8);
+        filter: drop-shadow(0 0 8px rgba(254, 215, 68, 0));
+      }
+    }
+    .badge-unlock-fadeout {
+      animation: badgeUnlockAscendAndFade 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    /* Sunburst Celestial Rays Entrance, Rotation & Dissolve (Like Sun Rays Beaming Behind Monument) */
+    @keyframes sunRaysEntranceAndFade {
+      0% {
+        transform: scale(0.1);
+        opacity: 0;
+      }
+      15% {
+        transform: scale(1.08);
         opacity: 1;
       }
-
-      50% {
-        transform: scale(1.3);
-        opacity: 0.5;
+      30% {
+        transform: scale(1.0);
+        opacity: 0.95;
+      }
+      75% {
+        transform: scale(1.05);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.18);
+        opacity: 0;
       }
     }
 
-    .clash-arrow-anim {
-      animation: clashBounce 1.3s infinite;
+    @keyframes sunRaysSpinClockwise {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(80deg);
+      }
+    }
+
+    .unlock-sun-rays-scale-group {
+      animation: sunRaysEntranceAndFade 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    .unlock-rays-rotating {
+      animation: sunRaysSpinClockwise 3.8s linear forwards;
+      transform-origin: 0 0;
+    }
+
+    /* Golden starburst particles emitting from unlock */
+    @keyframes unlockParticleBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0) rotate(180deg); }
+    }
+    .unlock-sparkle-particle {
+      animation: unlockParticleBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: center;
+      transform-box: fill-box;
+      pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       TUTORIAL GUIDE CLICKING HAND & TOUCH TARGET
+       ═══════════════════════════════════════════════════════════════════ */
+    #map-tutorial-guide {
+      pointer-events: auto;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #map-tutorial-guide.guide-hiding {
+      opacity: 0 !important;
+      transform: scale(0.65) translateY(24px) !important;
+      pointer-events: none !important;
+    }
+
+    /* Natural Double-Tap Clicking Motion */
+    @keyframes handClickMotion {
+      0% {
+        transform: translate(14px, 14px) scale(0.96);
+      }
+      20% {
+        transform: translate(14px, 14px) scale(0.96);
+      }
+      38% {
+        transform: translate(0px, 0px) scale(1); /* Touch Down 1 */
+      }
+      46% {
+        transform: translate(-3px, -3px) scale(1.02); /* Press */
+      }
+      54% {
+        transform: translate(8px, 8px) scale(0.98); /* Slight Release */
+      }
+      64% {
+        transform: translate(-3px, -3px) scale(1.02); /* Touch Down 2 (Click!) */
+      }
+      72% {
+        transform: translate(4px, 4px) scale(0.98);
+      }
+      82% {
+        transform: translate(14px, 14px) scale(0.96); /* Lift */
+      }
+      100% {
+        transform: translate(14px, 14px) scale(0.96);
+      }
+    }
+
+    .hand-clicking-anim {
+      animation: handClickMotion 1.8s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
       transform-origin: 0px 0px;
     }
 
-    @keyframes clashBounce {
-      0% {
-        transform: translateY(-60px) scale(1, 1);
-        animation-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    /* Target circle compression / glow pulse */
+    @keyframes circleTargetPulse {
+      0%, 34% {
+        transform: scale(0.92);
+        opacity: 0.75;
       }
-
-      40% {
-        transform: translateY(-5px) scale(1, 1);
-        animation-timing-function: linear;
+      44% {
+        transform: scale(1.15);
+        opacity: 1;
+        filter: drop-shadow(0 0 14px #F59E0B) drop-shadow(0 0 24px #FEF08A);
       }
-
-      45% {
-        transform: translateY(0px) scale(1.3, 0.6);
-        animation-timing-function: linear;
+      54% {
+        transform: scale(0.96);
+        opacity: 0.8;
       }
-
-      50% {
-        transform: translateY(-5px) scale(0.85, 1.15);
-        animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      64% {
+        transform: scale(1.18);
+        opacity: 1;
+        filter: drop-shadow(0 0 16px #F59E0B) drop-shadow(0 0 26px #FEF08A);
       }
+      76%, 100% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+    }
 
+    .circle-target-anim {
+      animation: circleTargetPulse 1.8s infinite ease-out;
+      transform-origin: 0px 0px;
+    }
+
+    /* Expanding Ripple Waves */
+    @keyframes touchRippleWave1 {
+      0%, 38% {
+        r: 18px;
+        opacity: 0;
+        stroke-width: 4px;
+      }
+      42% {
+        r: 22px;
+        opacity: 0.95;
+        stroke-width: 3.5px;
+      }
+      58% {
+        r: 58px;
+        opacity: 0;
+        stroke-width: 0.8px;
+      }
       100% {
-        transform: translateY(-60px) scale(1, 1);
+        r: 58px;
+        opacity: 0;
       }
+    }
+
+    @keyframes touchRippleWave2 {
+      0%, 62% {
+        r: 18px;
+        opacity: 0;
+        stroke-width: 4px;
+      }
+      66% {
+        r: 22px;
+        opacity: 0.95;
+        stroke-width: 3.5px;
+      }
+      82% {
+        r: 64px;
+        opacity: 0;
+        stroke-width: 0.6px;
+      }
+      100% {
+        r: 64px;
+        opacity: 0;
+      }
+    }
+
+    .touch-ripple-1 {
+      animation: touchRippleWave1 1.8s infinite cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .touch-ripple-2 {
+      animation: touchRippleWave2 1.8s infinite cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    /* Interactive Hover on Guide */
+    #map-tutorial-guide:hover .hand-clicking-anim {
+      filter: drop-shadow(0 0 18px #FFE082) drop-shadow(0 10px 20px rgba(0,0,0,0.5)) brightness(1.1);
     }
 
     /* POPUP STYLES */
@@ -3643,33 +3976,203 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         <svg id="map-interaction-layer" viewBox="0 0 3436 1832" preserveAspectRatio="xMidYMid slice"
           style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; opacity: 0; transition: opacity 1.5s ease;">
         <defs>
-          <linearGradient id="clash-arrow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#FFF033" />
-            <stop offset="50%" stop-color="#FFB300" />
-            <stop offset="100%" stop-color="#E66A00" />
+          <!-- Parchment Scroll & Laurel Wreath Journey Badges Defs (Deluxe) -->
+          <linearGradient id="laurel-leaf-sun" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#3D5505" />
+            <stop offset="25%" stop-color="#5E7D09" />
+            <stop offset="60%" stop-color="#8FB812" />
+            <stop offset="88%" stop-color="#BEE022" />
+            <stop offset="100%" stop-color="#E8F84A" />
           </linearGradient>
-          <filter id="clash-arrow-shadow" x="-20%" y="-20%" width="150%" height="150%">
-            <feDropShadow dx="0" dy="12" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+          <linearGradient id="laurel-leaf-dark" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#1E2A03" />
+            <stop offset="40%" stop-color="#384907" />
+            <stop offset="85%" stop-color="#546E0D" />
+            <stop offset="100%" stop-color="#708F13" />
+          </linearGradient>
+
+          <linearGradient id="scroll-frame-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFBF3B" />
+            <stop offset="18%" stop-color="#E69512" />
+            <stop offset="55%" stop-color="#B56807" />
+            <stop offset="85%" stop-color="#783A02" />
+            <stop offset="100%" stop-color="#4A2001" />
+          </linearGradient>
+          <linearGradient id="scroll-curl-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE082" />
+            <stop offset="35%" stop-color="#EAA620" />
+            <stop offset="75%" stop-color="#A85E08" />
+            <stop offset="100%" stop-color="#4E2202" />
+          </linearGradient>
+
+          <radialGradient id="parchment-vignette-rad" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#FFFDF2" />
+            <stop offset="45%" stop-color="#FDF2CC" />
+            <stop offset="80%" stop-color="#F4D585" />
+            <stop offset="100%" stop-color="#DC9F3E" />
+          </radialGradient>
+
+          <linearGradient id="top-roll-cylinder" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#B3781A" />
+            <stop offset="12%" stop-color="#F7DF94" />
+            <stop offset="28%" stop-color="#FFF8E0" />
+            <stop offset="55%" stop-color="#F5D478" />
+            <stop offset="82%" stop-color="#CE9533" />
+            <stop offset="100%" stop-color="#804B07" />
+          </linearGradient>
+          <linearGradient id="top-roll-spiral" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9C620E" />
+            <stop offset="35%" stop-color="#E9BF62" />
+            <stop offset="70%" stop-color="#FCE19B" />
+            <stop offset="100%" stop-color="#5E3104" />
+          </linearGradient>
+
+          <linearGradient id="padlock-body-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF176" />
+            <stop offset="18%" stop-color="#FFCA28" />
+            <stop offset="55%" stop-color="#F57C00" />
+            <stop offset="85%" stop-color="#B94900" />
+            <stop offset="100%" stop-color="#702600" />
+          </linearGradient>
+          <linearGradient id="padlock-shackle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#475569" />
+            <stop offset="22%" stop-color="#CBD5E1" />
+            <stop offset="48%" stop-color="#FFFFFF" />
+            <stop offset="75%" stop-color="#94A3B8" />
+            <stop offset="100%" stop-color="#334155" />
+          </linearGradient>
+
+          <linearGradient id="lettering-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#552604" />
+            <stop offset="40%" stop-color="#3C1802" />
+            <stop offset="100%" stop-color="#200B00" />
+          </linearGradient>
+
+          <filter id="scroll-drop-shadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#000000" flood-opacity="0.65" />
+          </filter>
+          <filter id="padlock-shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="2" dy="5" stdDeviation="3.8" flood-color="#000000" flood-opacity="0.8" />
+          </filter>
+          <filter id="soft-top-shadow" x="-20%" y="-20%" width="140%" height="160%">
+            <feGaussianBlur stdDeviation="1.8" />
+          </filter>
+
+          <!-- Sunburst Sun Rays Gradients for Level Unlock -->
+          <radialGradient id="sunray-beam-grad" cx="0" cy="0" r="460" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="15%" stop-color="#FFF9C4" stop-opacity="0.9" />
+            <stop offset="35%" stop-color="#FFD54F" stop-opacity="0.75" />
+            <stop offset="65%" stop-color="#FFB300" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FF8F00" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="sunray-core-flare" cx="0" cy="0" r="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="25%" stop-color="#FFF59D" stop-opacity="0.85" />
+            <stop offset="60%" stop-color="#FFCA28" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#FFA000" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Cartoon Tapping Hand & Touch Target Gradients & Filters -->
+          <linearGradient id="hand-skin-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#FFF0E6" />
+            <stop offset="35%" stop-color="#FFD1BA" />
+            <stop offset="80%" stop-color="#FFA884" />
+            <stop offset="100%" stop-color="#F97316" />
+          </linearGradient>
+
+          <linearGradient id="hand-cuff-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="30%" stop-color="#3B82F6" />
+            <stop offset="70%" stop-color="#1D4ED8" />
+            <stop offset="100%" stop-color="#1E3A8A" />
+          </linearGradient>
+
+          <radialGradient id="target-circle-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#FEF08A" stop-opacity="0.9" />
+            <stop offset="80%" stop-color="#FBBF24" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.6" />
+          </radialGradient>
+
+          <filter id="hand-shadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="3" dy="8" stdDeviation="6" flood-color="#2D1201" flood-opacity="0.45" />
+            <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1A0A00" flood-opacity="0.6" />
+          </filter>
+
+          <filter id="touch-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
           </filter>
         </defs>
 
+        <g id="map-sun-rays"></g>
         <g id="map-overlays"></g>
+        <g id="map-journey-badges"></g>
         <g id="map-hitboxes"></g>
 
-        <!-- Tutorial Arrow & Marker -->
-        <g id="tutorial-arrow" style="display: none; pointer-events: none;">
-          <!-- Small square marker over the location -->
-          <rect x="-15" y="-15" width="30" height="30" fill="rgba(255, 255, 255, 0.3)" stroke="#FFDD00" stroke-width="6"
-            rx="6" class="pulse-marker" filter="drop-shadow(0px 5px 8px rgba(0,0,0,0.5))" />
+        <!-- Tutorial Guide Clicking Hand & Touch Target Layer -->
+        <g id="map-tutorial-guide" style="display: none; pointer-events: auto; cursor: pointer;">
+          <!-- Centered at target center (0, 0) with gentle scale to match map proportions -->
+          <g transform="scale(0.58)">
+            <!-- 1. Expanding Touch Ripple Shockwaves on Ground -->
+            <g pointer-events="none">
+              <circle class="touch-ripple-1" cx="0" cy="0" r="22" fill="none" stroke="#FEF08A" stroke-width="4" filter="url(#touch-glow)" />
+              <circle class="touch-ripple-2" cx="0" cy="0" r="22" fill="none" stroke="#FDE047" stroke-width="3" filter="url(#touch-glow)" />
+            </g>
 
-          <!-- Clash of Clans style chunky arrow -->
-          <g class="clash-arrow-anim">
-            <path d="M -25 -110 L 25 -110 L 25 -50 L 50 -50 L 0 0 L -50 -50 L -25 -50 Z" fill="url(#clash-arrow-grad)"
-              stroke="#4A2500" stroke-width="8" stroke-linejoin="round" filter="url(#clash-arrow-shadow)" />
-            <path d="M -15 -100 L 15 -100 L 15 -58 L 28 -58 L 0 -30 L -28 -58 L -15 -58 Z" fill="#FFF9A6"
-              opacity="0.8" />
-            <path d="M -15 -95 L 15 -95 L 15 -55 L 30 -55 L 0 -25 L -30 -55 L -15 -55 Z" fill="none" stroke="#FFFFFF"
-              stroke-width="3" opacity="0.5" />
+            <!-- 2. Circular Target Button (Behind fingertip at 0, 0) -->
+            <g class="circle-target-anim" pointer-events="none">
+              <circle cx="0" cy="0" r="35" fill="#2E1201" opacity="0.75" />
+              <circle cx="0" cy="0" r="32" fill="url(#target-circle-grad)" stroke="#2E1201" stroke-width="8" />
+              <circle cx="0" cy="0" r="22" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="7 3.5" opacity="0.85" />
+              <circle cx="0" cy="0" r="7" fill="#FFFFFF" opacity="0.9" />
+            </g>
+
+            <!-- 3. Animated Cartoon Hand (Double-Tap Clicking Motion) -->
+            <g class="hand-clicking-anim" filter="url(#hand-shadow)">
+              <!-- Hand Skin Base with all fingers, knuckles and thumb -->
+              <path d="M 174.5 -21.5 C 182.2 -14.5, 203.0 2.2, 213.5 17.5 C 224.0 32.8, 231.7 59.3, 237.5 70.5 C 243.3 81.7, 260.7 68.2, 248.5 84.5 C 236.3 100.8, 181.7 156.2, 164.5 168.5 C 147.3 180.8, 164.7 161.2, 145.5 158.5 C 126.3 155.8, 67.2 154.3, 49.5 152.5 C 31.8 150.7, 42.3 150.5, 39.5 147.5 C 36.7 144.5, 33.5 138.2, 32.5 134.5 C 31.5 130.8, 32.5 128.3, 33.5 125.5 C 34.5 122.7, 36.0 119.8, 38.5 117.5 C 41.0 115.2, 41.2 112.5, 48.5 111.5 C 55.8 110.5, 93.8 128.5, 82.5 111.5 C 71.2 94.5, -2.0 29.0, -19.5 9.5 C -37.0 -10.0, -22.8 -1.3, -22.5 -5.5 C -22.2 -9.7, -20.5 -12.7, -17.5 -15.5 C -14.5 -18.3, -9.3 -22.2, -4.5 -22.5 C 0.3 -22.8, -5.5 -32.7, 11.5 -17.5 C 28.5 -2.3, 82.5 54.2, 97.5 68.5 C 112.5 82.8, 100.7 69.2, 101.5 68.5 C 102.3 67.8, 109.8 72.7, 102.5 64.5 C 95.2 56.3, 64.5 28.3, 57.5 19.5 C 50.5 10.7, 58.0 14.3, 60.5 11.5 C 63.0 8.7, 68.2 3.8, 72.5 2.5 C 76.8 1.2, 77.0 -3.7, 86.5 3.5 C 96.0 10.7, 121.7 38.3, 129.5 45.5 C 137.3 52.7, 132.5 47.2, 133.5 46.5 C 134.5 45.8, 141.2 48.3, 135.5 41.5 C 129.8 34.7, 105.3 12.3, 99.5 5.5 C 93.7 -1.3, 98.2 3.3, 100.5 0.5 C 102.8 -2.3, 109.2 -9.5, 113.5 -11.5 C 117.8 -13.5, 118.3 -17.2, 126.5 -11.5 C 134.7 -5.8, 155.8 16.7, 162.5 22.5 C 169.2 28.3, 165.5 24.2, 166.5 23.5 C 167.5 22.8, 172.5 23.8, 168.5 18.5 C 164.5 13.2, 146.3 -2.8, 142.5 -8.5 C 138.7 -14.2, 143.5 -13.0, 145.5 -15.5 C 147.5 -18.0, 150.8 -22.0, 154.5 -23.5 C 158.2 -25.0, 164.2 -24.8, 167.5 -24.5 C 170.8 -24.2, 166.8 -28.5, 174.5 -21.5 Z"
+                    fill="url(#hand-skin-grad)"
+                    stroke="#2E1201"
+                    stroke-width="10"
+                    stroke-linejoin="round"
+                    stroke-linecap="round" />
+
+              <!-- Specular Highlight Rim along index finger and knuckles -->
+              <path d="M -10 -17 C -6 -11 6 1 85 88"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    opacity="0.75" />
+
+              <!-- Crease Highlight between thumb and palm -->
+              <path d="M 50 126 C 70 118 94 120 108 130"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    opacity="0.5" />
+
+              <!-- Blue Sleeve Cuff at Wrist -->
+              <path d="M 281.5 83.5 C 287.2 87.5, 299.2 99.8, 303.5 104.5 C 307.8 109.2, 306.8 108.0, 307.5 111.5 C 308.2 115.0, 308.2 122.0, 307.5 125.5 C 306.8 129.0, 319.7 116.0, 303.5 132.5 C 287.3 149.0, 228.7 208.8, 210.5 224.5 C 192.3 240.2, 198.3 226.7, 194.5 226.5 C 190.7 226.3, 192.5 227.8, 187.5 223.5 C 182.5 219.2, 168.8 205.8, 164.5 200.5 C 160.2 195.2, 161.5 195.2, 161.5 191.5 C 161.5 187.8, 148.3 196.3, 164.5 178.5 C 180.7 160.7, 241.0 100.8, 258.5 84.5 C 276.0 68.2, 265.7 80.7, 269.5 80.5 C 273.3 80.3, 275.8 79.5, 281.5 83.5 Z"
+                    fill="url(#hand-cuff-grad)"
+                    stroke="#2E1201"
+                    stroke-width="10"
+                    stroke-linejoin="round"
+                    stroke-linecap="round" />
+
+              <!-- Cuff Top Glint Highlight Line -->
+              <line x1="190" y1="180" x2="275" y2="95"
+                    stroke="#DBEAFE"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    opacity="0.8" />
+            </g>
           </g>
         </g>
       </svg>
@@ -5213,6 +5716,18 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       }
     };
 
+    const JOURNEY_BADGE_CONFIGS = {
+      1: { xOffset: -10, yOffset: 65, scale: 1.15 },
+      2: { xOffset: 0, yOffset: -22, scale: 1.15 },
+      3: { xOffset: 0, yOffset: -22, scale: 1.15 },
+      4: { xOffset: 0, yOffset: -22, scale: 1.15 },
+      5: { xOffset: 0, yOffset: -10, scale: 1.15 },
+      6: { xOffset: 0, yOffset: -22, scale: 1.15 },
+      7: { xOffset: 0, yOffset: -18, scale: 1.15 },
+      8: { xOffset: 0, yOffset: -18, scale: 1.15 }
+    };
+    window.JOURNEY_BADGE_CONFIGS = JOURNEY_BADGE_CONFIGS;
+
     const MapSystem = {
       _initialized: false,
       state: {
@@ -5277,24 +5792,278 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
 
       advanceAfterCompletion(completedLevelId) {
         const nextLevelId = (Number(completedLevelId) || 1) + 1;
-        this.state.unlockedLevel = Math.max(this.state.unlockedLevel || 1, nextLevelId);
-        this.saveProgress();
-        this.updateVisuals(false);
         const focusId = nextLevelId >= 9 ? 10 : nextLevelId;
         const targetLevel = MAP_LEVELS.find(l => l.id === focusId);
+
+        // Hide any previous tutorial guide arrow right away during camera travel & celebration
+        this.updateGuideArrow(null, false);
+
         if (targetLevel) {
-          MapCamera.focusOn(targetLevel, 1.8, 2000);
+          MapCamera.focusOn(targetLevel, 1.8, 1600);
           setTimeout(() => {
-            this.updateVisuals(true);
-          }, 2100);
+            if (nextLevelId <= 8) {
+              this.playUnlockCelebration(nextLevelId, () => {
+                this.state.unlockedLevel = Math.max(this.state.unlockedLevel || 1, nextLevelId);
+                this.saveProgress();
+                this.updateVisuals(true);
+              });
+            } else {
+              this.state.unlockedLevel = Math.max(this.state.unlockedLevel || 1, nextLevelId);
+              this.saveProgress();
+              this.updateVisuals(true);
+            }
+          }, 1700);
+        } else {
+          this.state.unlockedLevel = Math.max(this.state.unlockedLevel || 1, nextLevelId);
+          this.saveProgress();
+          this.updateVisuals(true);
         }
       },
 
+      playUnlockCelebration(levelId, onComplete) {
+        const badge = document.getElementById(`badge-${levelId}`);
+        const lock = document.getElementById(`badge-lock-${levelId}`);
+        const shackle = document.getElementById(`badge-shackle-${levelId}`);
+        const overlay = document.getElementById(`overlay-${levelId}`);
+        const hitbox = document.getElementById(`hitbox-${levelId}`);
+        const targetLevel = MAP_LEVELS.find(l => l.id === levelId);
+
+        if (!badge) {
+          this.updateVisuals();
+          if (onComplete) onComplete();
+          return;
+        }
+
+        if (hitbox) hitbox.style.cursor = "pointer";
+
+        // Web Audio synthesized crisp mechanical click + magical unlock chime
+        const playLockUnlockSound = () => {
+          try {
+            const ctx = (window.SoundSystem && window.SoundSystem.ctx) || (window.j1AudioCtx = window.j1AudioCtx || new (window.AudioContext || window.webkitAudioContext)());
+            if (!ctx) return;
+            if (ctx.state === 'suspended') ctx.resume();
+            const now = ctx.currentTime;
+
+            // 1. Crisp mechanical latch snap (transient spring click)
+            const clickOsc = ctx.createOscillator();
+            const clickGain = ctx.createGain();
+            clickOsc.type = 'triangle';
+            clickOsc.frequency.setValueAtTime(1400, now);
+            clickOsc.frequency.exponentialRampToValueAtTime(140, now + 0.05);
+            clickGain.gain.setValueAtTime(0.25, now);
+            clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            clickOsc.connect(clickGain);
+            clickGain.connect(ctx.destination);
+            clickOsc.start(now);
+            clickOsc.stop(now + 0.06);
+
+            // 2. High crystal metallic chime
+            const pingOsc = ctx.createOscillator();
+            const pingGain = ctx.createGain();
+            pingOsc.type = 'sine';
+            pingOsc.frequency.setValueAtTime(2489, now + 0.01);
+            pingGain.gain.setValueAtTime(0.14, now + 0.01);
+            pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            pingOsc.connect(pingGain);
+            pingGain.connect(ctx.destination);
+            pingOsc.start(now + 0.01);
+            pingOsc.stop(now + 0.28);
+
+            // 3. Harmonious celestial chime arpeggio (C6, E6, G6, B6, C7)
+            const chords = [1046.5, 1318.5, 1567.98, 1975.5, 2093.0];
+            chords.forEach((freq, idx) => {
+              const delay = 0.05 + idx * 0.05;
+              const chOsc = ctx.createOscillator();
+              const chGain = ctx.createGain();
+              chOsc.type = 'sine';
+              chOsc.frequency.setValueAtTime(freq, now + delay);
+              chGain.gain.setValueAtTime(0.07, now + delay);
+              chGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.42);
+              chOsc.connect(chGain);
+              chGain.connect(ctx.destination);
+              chOsc.start(now + delay);
+              chOsc.stop(now + delay + 0.42);
+            });
+          } catch (e) {}
+        };
+
+        // 1. Radiant Sunburst Sun Rays Effect behind the monument
+        const sunRaysContainer = document.getElementById('map-sun-rays');
+        let sunRaysG = null;
+        if (sunRaysContainer && targetLevel) {
+          const cx = targetLevel.x + (targetLevel.w / 2);
+          const cy = targetLevel.y + (targetLevel.h / 2);
+
+          sunRaysG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          sunRaysG.setAttribute("class", "unlock-sun-rays-root");
+          sunRaysG.setAttribute("transform", `translate(${cx}, ${cy})`);
+
+          // Middle scaling & fading group (animates scale 0.1 -> 1.08 -> 1.18 and opacity 0 -> 1 -> 0)
+          const scaleG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          scaleG.setAttribute("class", "unlock-sun-rays-scale-group");
+
+          // Central radiant warm flare
+          const flare = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          flare.setAttribute("cx", "0");
+          flare.setAttribute("cy", "0");
+          flare.setAttribute("r", "220");
+          flare.setAttribute("fill", "url(#sunray-core-flare)");
+          scaleG.appendChild(flare);
+
+          // Inner rotating radial light stripes / beams like the sun
+          const rotG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          rotG.setAttribute("class", "unlock-rays-rotating");
+          const numBeams = 18;
+          const halfAngle = 0.088;
+          for (let i = 0; i < numBeams; i++) {
+            const angle = (i * 2 * Math.PI) / numBeams;
+            const r = (i % 2 === 0) ? 460 : 360;
+            const x1 = (Math.cos(angle - halfAngle) * r).toFixed(1);
+            const y1 = (Math.sin(angle - halfAngle) * r).toFixed(1);
+            const x2 = (Math.cos(angle + halfAngle) * r).toFixed(1);
+            const y2 = (Math.sin(angle + halfAngle) * r).toFixed(1);
+
+            const beam = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            beam.setAttribute("points", `0,0 ${x1},${y1} ${x2},${y2}`);
+            beam.setAttribute("fill", "url(#sunray-beam-grad)");
+            beam.setAttribute("opacity", (i % 2 === 0) ? "0.95" : "0.7");
+            rotG.appendChild(beam);
+          }
+          scaleG.appendChild(rotG);
+          sunRaysG.appendChild(scaleG);
+          sunRaysContainer.appendChild(sunRaysG);
+        }
+
+        // 2. Lock Micro-Jiggle Anticipation (key turning in cylinder)
+        if (lock) {
+          lock.classList.add('badge-lock-jiggle');
+        }
+
+        // 3. Shackle pops open with crisp mechanical click, shockwave ring, star glint & stardust
+        let shockwaveCircle = null;
+        let starGlint = null;
+        let burstG = null;
+
+        setTimeout(() => {
+          if (lock) {
+            lock.classList.remove('badge-lock-jiggle');
+            lock.classList.add('badge-lock-recoil');
+          }
+
+          // Play tactile unlock click & chime
+          playLockUnlockSound();
+
+          // Snap shackle open
+          if (shackle) {
+            shackle.classList.remove('badge-shackle-unlocking');
+            void shackle.offsetWidth;
+            shackle.classList.add('badge-shackle-unlocking');
+          }
+
+          // Golden Shockwave Ring expanding from keyhole
+          if (lock) {
+            shockwaveCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            shockwaveCircle.setAttribute("cx", "0");
+            shockwaveCircle.setAttribute("cy", "5");
+            shockwaveCircle.setAttribute("r", "2");
+            shockwaveCircle.setAttribute("fill", "none");
+            shockwaveCircle.setAttribute("stroke", "#FFE082");
+            shockwaveCircle.setAttribute("class", "unlock-shockwave-ring");
+            lock.appendChild(shockwaveCircle);
+
+            // Diamond Star Glint right at keyhole
+            starGlint = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            starGlint.setAttribute("points", "0,-9 2.5,-2.5 9,0 2.5,2.5 0,9 -2.5,2.5 -9,0 -2.5,-2.5");
+            starGlint.setAttribute("fill", "#FFFFFF");
+            starGlint.setAttribute("stroke", "#FEF08A");
+            starGlint.setAttribute("stroke-width", "0.8");
+            starGlint.setAttribute("class", "unlock-keyhole-star");
+            lock.appendChild(starGlint);
+          }
+
+          // Radiant Stardust Sparkle Particles
+          burstG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          burstG.setAttribute("class", "unlock-burst-group");
+          burstG.setAttribute("transform", "translate(25, 8)");
+
+          const numParticles = 18;
+          for (let i = 0; i < numParticles; i++) {
+            const angle = (i / numParticles) * Math.PI * 2 + (Math.random() * 0.25 - 0.12);
+            const dist = 32 + Math.random() * 32;
+            const dx = Math.cos(angle) * dist;
+            const dy = Math.sin(angle) * dist;
+            const size = 2.5 + Math.random() * 3.5;
+
+            const p = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            p.setAttribute("points", `0,-${size*1.8} ${size*0.4},-${size*0.4} ${size*1.8},0 ${size*0.4},${size*0.4} 0,${size*1.8} -${size*0.4},${size*0.4} -${size*1.8},0 -${size*0.4},-${size*0.4}`);
+            p.setAttribute("fill", i % 3 === 0 ? "#FFFFFF" : (i % 3 === 1 ? "#FFFBEB" : "#FFD700"));
+            p.setAttribute("stroke", "#F59E0B");
+            p.setAttribute("stroke-width", "0.6");
+            p.setAttribute("class", "unlock-sparkle-particle");
+            p.style.setProperty("--dx", `${dx}px`);
+            p.style.setProperty("--dy", `${dy}px`);
+            p.style.animationDelay = `${(Math.random() * 0.1).toFixed(2)}s`;
+            burstG.appendChild(p);
+          }
+
+          const floatingGroup = badge.querySelector('.badge-floating-group');
+          if (floatingGroup) floatingGroup.appendChild(burstG);
+        }, 130);
+
+        // 4. Padlock ascends weightlessly with golden aura & dissolves into stardust (at 380ms)
+        setTimeout(() => {
+          if (lock) {
+            lock.classList.add('badge-lock-dissolving');
+          }
+        }, 380);
+
+        // 5. Dramatic, slow removal of the grayscale overlay (3.2s cinematic transition)
+        setTimeout(() => {
+          if (overlay) {
+            overlay.style.transition = 'opacity 3.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            overlay.style.opacity = '0';
+          }
+        }, 420);
+
+        // 6. Badge elevates & dissolves completely away into the golden sun rays
+        setTimeout(() => {
+          badge.classList.add('badge-unlock-fadeout');
+        }, 450);
+
+        // 7. Complete animation cleanup & permanent badge removal for unlocked level
+        setTimeout(() => {
+          // Permanently hide the badge (User requirement: no badge once unlocked!)
+          badge.style.display = 'none';
+          badge.classList.remove('badge-unlock-fadeout');
+          badge.classList.remove('locked');
+          badge.classList.add('unlocked');
+          if (lock) {
+            lock.style.display = 'none';
+            lock.classList.remove('badge-lock-dissolving');
+            lock.classList.remove('badge-lock-recoil');
+            if (shockwaveCircle && shockwaveCircle.parentNode) shockwaveCircle.remove();
+            if (starGlint && starGlint.parentNode) starGlint.remove();
+          }
+          if (shackle) shackle.classList.remove('badge-shackle-unlocking');
+          if (burstG && burstG.parentNode) burstG.parentNode.removeChild(burstG);
+          if (sunRaysG && sunRaysG.parentNode) sunRaysG.parentNode.removeChild(sunRaysG);
+          if (hitbox) {
+            hitbox.style.cursor = 'pointer';
+            hitbox.style.pointerEvents = 'auto';
+          }
+          if (onComplete) onComplete();
+        }, 3600);
+      },
+
       renderMap() {
+        const sunRaysGroup = document.getElementById('map-sun-rays');
         const overlaysGroup = document.getElementById('map-overlays');
+        const badgesGroup = document.getElementById('map-journey-badges');
         const hitboxesGroup = document.getElementById('map-hitboxes');
 
+        if (sunRaysGroup) sunRaysGroup.innerHTML = '';
         overlaysGroup.innerHTML = '';
+        if (badgesGroup) badgesGroup.innerHTML = '';
         hitboxesGroup.innerHTML = '';
 
         MAP_LEVELS.forEach(level => {
@@ -5314,6 +6083,279 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             overlaysGroup.appendChild(img);
           }
 
+          // Parchment Scroll & Laurel Wreath Journey Badge for Journeys 1 through 8 (Deluxe Animated)
+          if (badgesGroup && level.id >= 1 && level.id <= 8) {
+            const config = (window.JOURNEY_BADGE_CONFIGS && window.JOURNEY_BADGE_CONFIGS[level.id]) || { xOffset: 0, yOffset: -22, scale: 1.15 };
+            const bx = level.x + (level.w / 2) + (config.xOffset || 0);
+            const by = level.y + (config.yOffset || -22);
+            const scale = config.scale || 1.15;
+            const animDelay = ((level.id - 1) * -0.65).toFixed(2) + 's';
+
+            const badgeG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            badgeG.setAttribute("id", `badge-${level.id}`);
+            badgeG.setAttribute("class", "map-journey-badge");
+            badgeG.setAttribute("data-level", level.id);
+            badgeG.setAttribute("transform", `translate(${bx}, ${by}) scale(${scale})`);
+
+            badgeG.innerHTML = `
+              <!-- Outer Floating Group with Drop Shadow and Organic Breathing Animation -->
+              <g class="badge-floating-group" style="animation-delay: ${animDelay};" filter="url(#scroll-drop-shadow)">
+
+                <!-- 1. Laurel Wreath (Left Branch with Animated Breeze) -->
+                <g class="laurel-left-branch" style="animation-delay: ${animDelay}; pointer-events: none;">
+                  <path d="M -18 24 C -34 22 -49 7 -44 -19 C -42 -27 -35 -37 -28 -42"
+                        fill="none" stroke="#2B3804" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M -18 24 C -34 22 -49 7 -44 -19 C -42 -27 -35 -37 -28 -42"
+                        fill="none" stroke="#68840F" stroke-width="1.2" stroke-linecap="round" />
+
+                  <path d="M -20 22 C -30 30 -41 28 -45 22 C -43 15 -33 15 -20 22 Z" fill="url(#laurel-leaf-dark)" />
+                  <path d="M -22 21 C -31 27 -39 26 -42 21 C -40 16 -32 16 -22 21 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-21" y1="21.5" x2="-39" y2="22.5" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                  <path d="M -26 14 C -37 17 -47 13 -49 5 C -44 2 -35 6 -26 14 Z" fill="url(#laurel-leaf-dark)" />
+                  <path d="M -28 12 C -37 14 -44 11 -46 5 C -42 3 -35 6 -28 12 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-27" y1="13" x2="-43" y2="7" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                  <path d="M -34 6 C -45 8 -53 3 -54 -5 C -47 -6 -39 -2 -34 6 Z" fill="url(#laurel-leaf-dark)" />
+                  <path d="M -35 4 C -44 5 -50 1 -51 -4 C -46 -5 -39 -1 -35 4 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-35" y1="5" x2="-49" y2="-1" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                  <path d="M -37 -4 C -49 -6 -53 -16 -51 -23 C -44 -21 -39 -13 -37 -4 Z" fill="url(#laurel-leaf-dark)" />
+                  <path d="M -37 -6 C -46 -8 -49 -15 -48 -20 C -43 -19 -39 -12 -37 -6 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-37" y1="-5" x2="-48" y2="-17" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                  <path d="M -36 -14 C -45 -23 -46 -33 -40 -39 C -35 -33 -33 -22 -36 -14 Z" fill="url(#laurel-leaf-dark)" />
+                  <path d="M -35 -16 C -42 -23 -43 -30 -39 -35 C -35 -30 -33 -21 -35 -16 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-36" y1="-15" x2="-40" y2="-32" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                  <path d="M -32 -25 C -36 -35 -33 -43 -26 -45 C -22 -38 -25 -29 -32 -25 Z" fill="url(#laurel-leaf-sun)" />
+                  <line x1="-32" y1="-26" x2="-27" y2="-41" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+                  <path d="M -26 -45 C -24 -40 -27 -33 -32 -27" fill="none" stroke="#FFFFB0" stroke-width="0.9" opacity="0.8" />
+                </g>
+
+                <!-- 2. Laurel Wreath (Right Branch with Mirrored Breeze) -->
+                <g class="laurel-right-branch" style="animation-delay: ${animDelay}; pointer-events: none;">
+                  <g transform="scale(-1, 1)">
+                    <path d="M -18 24 C -34 22 -49 7 -44 -19 C -42 -27 -35 -37 -28 -42"
+                          fill="none" stroke="#2B3804" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M -18 24 C -34 22 -49 7 -44 -19 C -42 -27 -35 -37 -28 -42"
+                          fill="none" stroke="#68840F" stroke-width="1.2" stroke-linecap="round" />
+
+                    <path d="M -20 22 C -30 30 -41 28 -45 22 C -43 15 -33 15 -20 22 Z" fill="url(#laurel-leaf-dark)" />
+                    <path d="M -22 21 C -31 27 -39 26 -42 21 C -40 16 -32 16 -22 21 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-21" y1="21.5" x2="-39" y2="22.5" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                    <path d="M -26 14 C -37 17 -47 13 -49 5 C -44 2 -35 6 -26 14 Z" fill="url(#laurel-leaf-dark)" />
+                    <path d="M -28 12 C -37 14 -44 11 -46 5 C -42 3 -35 6 -28 12 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-27" y1="13" x2="-43" y2="7" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                    <path d="M -34 6 C -45 8 -53 3 -54 -5 C -47 -6 -39 -2 -34 6 Z" fill="url(#laurel-leaf-dark)" />
+                    <path d="M -35 4 C -44 5 -50 1 -51 -4 C -46 -5 -39 -1 -35 4 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-35" y1="5" x2="-49" y2="-1" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                    <path d="M -37 -4 C -49 -6 -53 -16 -51 -23 C -44 -21 -39 -13 -37 -4 Z" fill="url(#laurel-leaf-dark)" />
+                    <path d="M -37 -6 C -46 -8 -49 -15 -48 -20 C -43 -19 -39 -12 -37 -6 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-37" y1="-5" x2="-48" y2="-17" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                    <path d="M -36 -14 C -45 -23 -46 -33 -40 -39 C -35 -33 -33 -22 -36 -14 Z" fill="url(#laurel-leaf-dark)" />
+                    <path d="M -35 -16 C -42 -23 -43 -30 -39 -35 C -35 -30 -33 -21 -35 -16 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-36" y1="-15" x2="-40" y2="-32" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+
+                    <path d="M -32 -25 C -36 -35 -33 -43 -26 -45 C -22 -38 -25 -29 -32 -25 Z" fill="url(#laurel-leaf-sun)" />
+                    <line x1="-32" y1="-26" x2="-27" y2="-41" stroke="#2E4003" stroke-width="0.8" opacity="0.8" />
+                    <path d="M -26 -45 C -24 -40 -27 -33 -32 -27" fill="none" stroke="#FFFFB0" stroke-width="0.9" opacity="0.8" />
+                  </g>
+                </g>
+
+                <!-- 3. Carved Scroll Wooden Frame -->
+                <path d="M -32 -24
+                         C -38 -18 -38 -3 -34 8
+                         C -32 17 -35 24 -42 25
+                         C -46 25 -47 29 -43 32
+                         C -39 36 -28 35 -19 32
+                         C -9 29 13 31 27 29
+                         C 37 27 40 19 38 8
+                         C 35 -5 37 -16 31 -24
+                         Z"
+                      fill="url(#scroll-frame-grad)"
+                      stroke="#3D1801"
+                      stroke-width="2"
+                      stroke-linejoin="round" />
+
+                <!-- Wooden Beveled Top Rim Specular Stroke -->
+                <path d="M -31 -22 C -36 -17 -36 -4 -33 7 C -31 16 -33 22 -39 23.5"
+                      fill="none" stroke="#FFE082" stroke-width="1.2" opacity="0.75" />
+                <path d="M 30 -22 C 34 -15 34 -4 36 7 C 38 18 35 25 26 27.5"
+                      fill="none" stroke="#FFE082" stroke-width="1.2" opacity="0.75" />
+
+                <!-- Bottom-Left Curled Ribbon Tail -->
+                <path d="M -19 26
+                         C -29 30 -40 30 -44 24
+                         C -46 17 -39 12 -33 16
+                         C -28 19 -30 25 -37 26.5"
+                      fill="url(#scroll-curl-inner)"
+                      stroke="#3D1801"
+                      stroke-width="1.4" />
+                <path d="M -37 26.5 C -34 25 -32 20 -35 17 C -38 14 -43 17 -41 22 Z" fill="#2E1200" opacity="0.6" />
+                <path d="M -43 27 C -38 31 -28 31 -20 27" fill="none" stroke="#FFF7C2" stroke-width="1.2" opacity="0.8" />
+
+                <!-- 4. Aged Parchment Face Plaque -->
+                <ellipse cx="0" cy="-18" rx="27" ry="4" fill="#3D1A02" opacity="0.45" filter="url(#soft-top-shadow)" />
+
+                <path d="M -27 -20
+                         C -26 -8 -26 6 -29 16
+                         C -20 19 -5 20 2 20
+                         C 12 20 23 19 28 15
+                         C 26 5 25 -8 27 -20
+                         Z"
+                      fill="url(#parchment-vignette-rad)"
+                      stroke="#96570A"
+                      stroke-width="1.2" />
+
+                <path d="M -25.5 -19
+                         C -24.5 -8 -24.5 5 -27.5 14
+                         C -19.5 17 -5 18 2 18
+                         C 11 18 21 17 26 13
+                         C 24 4 23.5 -7 25 -19
+                         Z"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="0.9"
+                      opacity="0.6" />
+
+                <!-- Faint Papyrus Horizontal Creases -->
+                <line x1="-24" y1="-10" x2="23" y2="-10" stroke="#B87B22" stroke-width="0.6" opacity="0.3" stroke-dasharray="8 4 12 3" />
+                <line x1="-25" y1="2" x2="22" y2="2" stroke="#B87B22" stroke-width="0.6" opacity="0.25" stroke-dasharray="14 5 7 4" />
+                <line x1="-26" y1="11" x2="24" y2="11" stroke="#B87B22" stroke-width="0.6" opacity="0.25" stroke-dasharray="6 3 15 4" />
+
+                <!-- 5. Top Cylindrical Scroll Roll -->
+                <g transform="translate(0, -27)">
+                  <path d="M -29 0
+                           L 26 0
+                           C 31 0 32 10.5 27 15
+                           L -28 15
+                           C -33 13 -33 2 -29 0 Z"
+                        fill="url(#top-cylinder-grad)"
+                        stroke="#421C01"
+                        stroke-width="1.6"
+                        stroke-linejoin="round" />
+
+                  <line x1="-27" y1="4.5" x2="25" y2="4.5" stroke="#FFFFFF" stroke-width="1.6" opacity="0.8" stroke-linecap="round" />
+                  <line x1="-27" y1="1.8" x2="25" y2="1.8" stroke="#FFF7D6" stroke-width="0.9" opacity="0.6" stroke-linecap="round" />
+                  <line x1="-26" y1="13.5" x2="25" y2="13.5" stroke="#4F2604" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+
+                  <ellipse cx="26.5" cy="7.5" rx="4.2" ry="7.5" fill="url(#top-spiral-grad)" stroke="#421C01" stroke-width="1.3" />
+                  <path d="M 26.5 4 C 29 4 29.5 9 26.5 11.5 C 24.5 12.5 23.5 9 25.5 6.5 C 26.5 5.5 27.5 8 27 9"
+                        fill="none" stroke="#331401" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M -29 0 C -31.5 3.5 -31.5 11 -28 15" fill="none" stroke="#421C01" stroke-width="1.3" />
+                </g>
+
+                <!-- 6. Classical Serif Typography -->
+                <text id="badge-text-shadow-${level.id}"
+                      x="-4" y="3.5"
+                      text-anchor="middle"
+                      dominant-baseline="central"
+                      font-family="'Cinzel', 'Times New Roman', 'Georgia', serif"
+                      font-size="31"
+                      font-weight="900"
+                      fill="#F8DC88"
+                      opacity="0.8"
+                      letter-spacing="-0.5"
+                      style="user-select: none;">J${level.id}</text>
+                <text id="badge-text-${level.id}"
+                      x="-4" y="2"
+                      text-anchor="middle"
+                      dominant-baseline="central"
+                      font-family="'Cinzel', 'Times New Roman', 'Georgia', serif"
+                      font-size="31"
+                      font-weight="900"
+                      fill="url(#lettering-grad)"
+                      letter-spacing="-0.5"
+                      style="user-select: none;">J${level.id}</text>
+
+                <!-- 7. Ambient Twinkling Sparkle Stars (Active for Unlocked) -->
+                <g id="badge-sparkles-${level.id}" style="display: none;">
+                  <g transform="translate(28, -36)" class="sparkle-star-1" style="animation-delay: ${animDelay}; pointer-events: none;">
+                    <polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#FFFBEB" stroke="#FEF08A" stroke-width="0.6" />
+                    <circle cx="0" cy="0" r="1.5" fill="#FFFFFF" />
+                  </g>
+                  <g transform="translate(-36, 26)" class="sparkle-star-2" style="animation-delay: ${animDelay}; pointer-events: none;">
+                    <polygon points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#FFFBEB" stroke="#FEF08A" stroke-width="0.6" />
+                    <circle cx="0" cy="0" r="1.2" fill="#FFFFFF" />
+                  </g>
+                </g>
+
+                <!-- 8. Chunky 3D Golden Brass Padlock (Lower-Right) -->
+                <g id="badge-lock-${level.id}" class="badge-lock-indicator" transform="translate(25, 8) rotate(14)" filter="url(#padlock-shadow)">
+                  <!-- Metallic Shackle Loop (Pops open on unlock) -->
+                  <g id="badge-shackle-${level.id}" class="badge-shackle-loop">
+                    <path d="M -7.5 -4
+                             L -7.5 -15
+                             C -7.5 -24.5 7.5 -24.5 7.5 -15
+                             L 7.5 -4"
+                          fill="none"
+                          stroke="#1E293B"
+                          stroke-width="5.2"
+                          stroke-linecap="round" />
+                    <path d="M -7.5 -4
+                             L -7.5 -15
+                             C -7.5 -24.5 7.5 -24.5 7.5 -15
+                             L 7.5 -4"
+                          fill="none"
+                          stroke="url(#padlock-shackle-grad)"
+                          stroke-width="3.6"
+                          stroke-linecap="round" />
+                    <path d="M -7.5 -4
+                             L -7.5 -15
+                             C -7.5 -24.5 7.5 -24.5 7.5 -15
+                             L 7.5 -4"
+                          fill="none"
+                          stroke="#FFFFFF"
+                          stroke-width="1.1"
+                          stroke-linecap="round"
+                          opacity="0.9" />
+                  </g>
+
+                  <!-- Padlock 3D Beveled Body -->
+                  <rect x="-12.5" y="-4.5" width="25" height="22" rx="4"
+                        fill="#471A01" />
+                  <rect x="-11.5" y="-3.5" width="23" height="20" rx="3.2"
+                        fill="url(#padlock-body-grad)"
+                        stroke="#FFFBEB"
+                        stroke-width="1"
+                        stroke-opacity="0.8" />
+
+                  <!-- Top Bevel Highlight Edge -->
+                  <line x1="-9" y1="-2.5" x2="9" y2="-2.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
+
+                  <!-- 4 Corner Rivets with 3D Spherical Glint -->
+                  <circle cx="-7.8" cy="0.2" r="1.3" fill="#FFE082" stroke="#5D2602" stroke-width="0.7" />
+                  <circle cx="-8.2" cy="-0.2" r="0.4" fill="#FFFFFF" />
+
+                  <circle cx="7.8" cy="0.2" r="1.3" fill="#FFE082" stroke="#5D2602" stroke-width="0.7" />
+                  <circle cx="7.4" cy="-0.2" r="0.4" fill="#FFFFFF" />
+
+                  <circle cx="-7.8" cy="12.5" r="1.3" fill="#FFE082" stroke="#5D2602" stroke-width="0.7" />
+                  <circle cx="-8.2" cy="12.1" r="0.4" fill="#FFFFFF" />
+
+                  <circle cx="7.8" cy="12.5" r="1.3" fill="#FFE082" stroke="#5D2602" stroke-width="0.7" />
+                  <circle cx="7.4" cy="12.1" r="0.4" fill="#FFFFFF" />
+
+                  <!-- Keyhole -->
+                  <circle cx="0" cy="4.8" r="2.5" fill="#180700" />
+                  <polygon points="-1.6,5.8 1.6,5.8 1,11 -1,11" fill="#180700" />
+                  <circle cx="-0.6" cy="4.2" r="0.7" fill="#FFE57F" opacity="0.75" />
+                </g>
+              </g>
+            `;
+
+            badgeG.addEventListener("click", (e) => {
+              e.stopPropagation();
+              this.handleLevelClick(level.id);
+            });
+            badgesGroup.appendChild(badgeG);
+          }
+
           const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
           rect.setAttribute("id", `hitbox-${level.id}`);
           rect.setAttribute("x", level.x);
@@ -5328,22 +6370,44 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       },
 
       updateVisuals(showArrow = true) {
-        const arrow = document.getElementById('tutorial-arrow');
         let arrowTarget = null;
         const activeTargetId = this.getActiveTargetLevelId();
 
         MAP_LEVELS.forEach(level => {
           const overlay = document.getElementById("overlay-" + level.id);
           const hitbox = document.getElementById("hitbox-" + level.id);
+          const badge = document.getElementById("badge-" + level.id);
+          const lock = document.getElementById("badge-lock-" + level.id);
 
           const isUnlocked = this.isLevelUnlocked(level);
           const isIntroduced = this.state.introducedLevels.includes(level.id);
 
+          if (isUnlocked && !isIntroduced && level.id === activeTargetId) {
+            arrowTarget = level;
+          }
+
           if (overlay) {
+            overlay.style.opacity = isUnlocked ? "0" : "1";
+          }
+
+          if (badge) {
+            const textEl = document.getElementById("badge-text-" + level.id);
+            const shadowEl = document.getElementById("badge-text-shadow-" + level.id);
+            const sparklesEl = document.getElementById("badge-sparkles-" + level.id);
             if (isUnlocked) {
-              overlay.style.opacity = "0";
+              // PER USER REQUIREMENT: Once unlocked, remove the badge completely!
+              badge.style.display = 'none';
+              badge.classList.remove('locked');
+              badge.classList.add('unlocked');
             } else {
-              overlay.style.opacity = "1";
+              // Locked: show the badge with the padlock and J-number
+              badge.style.display = 'block';
+              badge.classList.remove('unlocked');
+              badge.classList.add('locked');
+              badge.style.cursor = 'not-allowed';
+              if (lock) lock.style.display = 'block';
+              if (textEl) textEl.setAttribute('x', '-4');
+              if (shadowEl) shadowEl.setAttribute('x', '-4');
             }
           }
 
@@ -5351,33 +6415,65 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             hitbox.style.cursor = isUnlocked ? "pointer" : "not-allowed";
             hitbox.style.pointerEvents = (level.id <= 8 || level.id === 10 || level.name === 'Layer_7') ? "auto" : "none";
           }
-
-          if (isUnlocked && !isIntroduced && level.id === activeTargetId) {
-            arrowTarget = level;
-          }
         });
 
-        if (arrowTarget && showArrow) {
-          arrow.style.display = "block";
-          const arrowX = arrowTarget.x + (arrowTarget.w / 2);
-          const arrowY = arrowTarget.y + 40; // Arrow positioned near center
-          arrow.setAttribute("transform", "translate(" + arrowX + ", " + arrowY + ")");
+        this.updateGuideArrow(arrowTarget, showArrow);
+      },
+
+      updateGuideArrow(targetLevel, show = true) {
+        const guide = document.getElementById("map-tutorial-guide");
+        if (!guide) return;
+
+        if (this._guideHideTimeout) {
+          clearTimeout(this._guideHideTimeout);
+          this._guideHideTimeout = null;
+        }
+
+        if (targetLevel && show) {
+          const guideOffsets = {
+            1: { x: 0, y: 35 },
+            2: { x: 0, y: 10 },
+            3: { x: 0, y: 10 },
+            4: { x: 0, y: 10 },
+            5: { x: 0, y: 10 },
+            6: { x: 0, y: 10 },
+            7: { x: 0, y: 15 },
+            8: { x: 0, y: 10 },
+            10: { x: 0, y: 15 }
+          };
+          const offset = guideOffsets[targetLevel.id] || { x: 0, y: 0 };
+          const cx = targetLevel.x + (targetLevel.w / 2) + offset.x;
+          const cy = targetLevel.y + (targetLevel.h / 2) + offset.y;
+
+          guide.setAttribute("transform", `translate(${cx}, ${cy})`);
+          guide.classList.remove("guide-hiding");
+          guide.style.display = "block";
+
+          guide.onclick = (e) => {
+            e.stopPropagation();
+            this.handleLevelClick(targetLevel.id);
+          };
         } else {
-          arrow.style.display = "none";
+          guide.classList.add("guide-hiding");
+          this._guideHideTimeout = setTimeout(() => {
+            guide.style.display = "none";
+          }, 350);
         }
       },
 
       handleLevelClick(levelId) {
         if (!this.isLevelUnlocked(levelId)) {
+          const lockEl = document.getElementById(`badge-lock-${levelId}`);
+          if (lockEl) {
+            lockEl.classList.remove('badge-lock-wobble');
+            void lockEl.offsetWidth;
+            lockEl.classList.add('badge-lock-wobble');
+          }
           return;
         }
 
-        if (!this.state.introducedLevels.includes(levelId)) {
-          this.state.introducedLevels.push(levelId);
-          this.saveProgress();
-          const arrow = document.getElementById('tutorial-arrow');
-          if (arrow) arrow.style.display = 'none';
-        }
+        // Hide guide arrow while popup is displayed
+        this.updateGuideArrow(null, false);
 
         window.currentSelectedLevel = levelId;
         const popup = document.getElementById('level-popup-overlay');
@@ -5502,6 +6598,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       }
       if (startLevel) {
         let levelId = window.currentSelectedLevel;
+        if (window.MapSystem && !window.MapSystem.state.introducedLevels.includes(levelId)) {
+          window.MapSystem.state.introducedLevels.push(levelId);
+          window.MapSystem.saveProgress();
+        }
         if (typeof ExerciseSystem !== 'undefined') {
           ExerciseSystem.open(levelId);
         } else {
@@ -5510,6 +6610,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       } else {
         if (window.ImagePreloadManager) {
           window.ImagePreloadManager.resumeBackground();
+        }
+        if (window.MapSystem) {
+          window.MapSystem.updateVisuals(true);
         }
       }
     }
@@ -5976,8 +7079,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             vbtn.style.display = 'block';
             vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
 
-            vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.03)'; vbtn.style.filter = 'brightness(1.05)'; };
-            vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+            vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.05)'; };
+            vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
             let isAnswerCorrect = false;
 
@@ -6219,8 +7322,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.objectFit = 'contain';
           vbtn.style.cursor = 'pointer';
           vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.03)'; vbtn.style.filter = 'brightness(1.05)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.05)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -6282,10 +7385,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             valBtn.style.width = activity.valBtnPos.width ? ('calc(var(--img-width) * ' + (activity.valBtnPos.width / 100) + ')') : 'calc(var(--img-width) * 0.20)';
             valBtn.style.height = 'auto';
             valBtn.style.display = 'block';
-            valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+            valBtn.style.transition = 'filter 0.15s ease';
 
-            valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.03)'; valBtn.style.filter = 'brightness(1.05)'; };
-            valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+            valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.05)'; };
+            valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
             valBtn.onclick = () => {
               this.handleJourney4Next();
@@ -6633,8 +7736,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             vbtn.style.display = 'block';
             vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
 
-            vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-            vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+            vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+            vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
             let isAnswerCorrect = false;
 
@@ -6949,8 +8052,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.height = 'auto';
           vbtn.style.cursor = 'pointer';
           vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -7017,10 +8120,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             valBtn.style.width = 'calc(var(--img-width) * 0.20)';
             valBtn.style.height = 'auto';
             valBtn.style.display = 'block';
-            valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+            valBtn.style.transition = 'filter 0.15s ease';
 
-            valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.05)'; valBtn.style.filter = 'brightness(1.08)'; };
-            valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+            valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08)'; };
+            valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
             valBtn.onclick = () => {
               this.handleJourney5Next();
@@ -7113,8 +8216,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.height = 'auto';
           vbtn.style.cursor = 'pointer';
           vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
           vbtn.onclick = () => onClick(vbtn);
 
           btnWrapper.appendChild(vbtn);
@@ -8017,8 +9120,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             vbtn.style.display = 'block';
             vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
 
-            vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-            vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+            vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+            vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
             let isAnswerCorrect = false;
 
@@ -8277,8 +9380,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.height = 'auto';
           vbtn.style.cursor = 'pointer';
           vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -8545,8 +9648,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.height = 'auto';
           vbtn.style.cursor = 'pointer';
           vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -8614,10 +9717,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           valBtn.style.width = 'calc(var(--img-width) * 0.20)';
           valBtn.style.height = 'auto';
           valBtn.style.display = 'block';
-          valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
-          valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.05)'; valBtn.style.filter = 'brightness(1.08)'; };
-          valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+          valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08)'; };
+          valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
           valBtn.onclick = () => {
             this.handleJourney6Next();
@@ -8632,6 +9735,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         const navHomePos = (activity.navPos && activity.navPos.home) || { top: '3%', right: '3%' };
 
         const btnBack = document.createElement('img');
+        btnBack.id = 'j2-btn-back';
         window.setOptimizedImgSrc(btnBack, 'journe 1/back botten.png');
         btnBack.alt = 'Précédent';
         btnBack.title = 'Précédent';
@@ -8646,9 +9750,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '35';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (window.j8CurrentAudio) {
@@ -8677,6 +9781,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         imgContainer.appendChild(btnBack);
 
         const btnHome = document.createElement('img');
+        btnHome.id = 'j2-btn-home';
         window.setOptimizedImgSrc(btnHome, 'journe 1/home botten.png');
         btnHome.alt = 'Accueil';
         btnHome.title = 'Retour à la carte';
@@ -8692,9 +9797,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '35';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -9622,8 +10727,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         vbtn.style.height = 'auto';
         vbtn.style.cursor = 'pointer';
         vbtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
-        vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-        vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+        vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+        vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
 
         vbtn.onclick = () => {
           if (isAnswerCorrect) {
@@ -9874,10 +10979,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           valBtn.style.width = 'calc(var(--img-width) * 0.20)';
           valBtn.style.height = 'auto';
           valBtn.style.display = 'block';
-          valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
-          valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.05)'; valBtn.style.filter = 'brightness(1.08)'; };
-          valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+          valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08)'; };
+          valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
           valBtn.onclick = () => {
             this.handleJourney7Next();
@@ -9906,10 +11011,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '40';
         btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))';
-        btnBack.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.15) translateY(-3px)'; btnBack.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(0.92) translateY(2px)'; };
+        btnBack.style.transition = 'filter 0.2s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (this.currentExIndex > 0) {
@@ -9937,10 +11042,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '40';
         btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))';
-        btnHome.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = 'scale(1.15) translateY(-3px)'; btnHome.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = 'scale(0.92) translateY(2px)'; };
+        btnHome.style.transition = 'filter 0.2s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -10884,8 +11989,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.cursor = 'pointer';
           vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))';
           vbtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.08) translateY(-2px)'; vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
 
           let isEvaluating = false;
 
@@ -11176,8 +12281,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.cursor = 'pointer';
           vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))';
           vbtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.08) translateY(-2px)'; vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -11427,8 +12532,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.cursor = 'pointer';
           vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))';
           vbtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.08) translateY(-2px)'; vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
 
           vbtn.onclick = () => {
             if (isAnswerCorrect) {
@@ -11677,8 +12782,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           vbtn.style.cursor = 'pointer';
           vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))';
           vbtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.08) translateY(-2px)'; vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
 
           const restoreButton = () => {
             isEvaluating = false;
@@ -11876,10 +12981,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           valBtn.style.height = 'auto';
           valBtn.style.display = 'block';
           valBtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))';
-          valBtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
+          valBtn.style.transition = 'filter 0.2s ease';
 
-          valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.08) translateY(-2px)'; valBtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
-          valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
+          valBtn.onmouseenter = () => { valBtn.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.45)) brightness(1.1)'; };
+          valBtn.onmouseleave = () => { valBtn.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))'; };
 
           valBtn.onclick = () => {
             this.handleJourney8Next();
@@ -11908,10 +13013,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '40';
         btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))';
-        btnBack.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.15) translateY(-3px)'; btnBack.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(0.92) translateY(2px)'; };
+        btnBack.style.transition = 'filter 0.2s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (this.currentExIndex > 0) {
@@ -11939,10 +13044,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '40';
         btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))';
-        btnHome.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.15) translateY(-3px)'; btnHome.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(0.92) translateY(2px)'; };
+        btnHome.style.transition = 'filter 0.2s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.55)) brightness(1.1)'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -12260,7 +13365,19 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         this.currentExIndex++;
         this.loadJourney8Activity();
       },
+      stopJourney1Fireworks() {
+        if (this._j1SuccessCleanup) {
+          try { this._j1SuccessCleanup(); } catch (e) {}
+          this._j1SuccessCleanup = null;
+        }
+        const oldModal = document.getElementById('j1-success-modal');
+        if (oldModal) {
+          try { oldModal.remove(); } catch (e) {}
+        }
+      },
+
       close() {
+        this.stopJourney1Fireworks();
         this.runActivityCleanups();
         if (window.evalCurrentAudio) {
           window.evalCurrentAudio.pause();
@@ -12311,8 +13428,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           } catch (e) {}
           window.j1CurrentAudio = null;
         }
-        const oldModal = document.getElementById('j1-success-modal');
-        if (oldModal) oldModal.remove();
+        this.stopJourney1Fireworks();
         const detailsModal = document.getElementById('eval-details-modal');
         if (detailsModal) detailsModal.remove();
         const historyModal = document.getElementById('eval-history-modal');
@@ -12463,6 +13579,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         let isTabVisible = !document.hidden;
         let particles = [];
         let burstTimer = null;
+        const initBurstTimers = [];
         const MAX_PARTICLES = 300;
 
         const resizeCanvas = () => {
@@ -12644,12 +13761,15 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       },
 
       loadJourney1Activity() {
+        this.stopJourney1Fireworks();
         const JOURNEY_1_POPUPS = [
           {
             src: 'journe 1/1.png',
             type: 'info',
             hotspots: [{ left: 49, top: 76, width: 31, height: 11, action: 'next' }],
-            needsValidation: false
+            needsValidation: false,
+            backBtnPos: { left: -1.2, top: 4.7, width: 15.2, isCentered: false },
+            homeBtnPos: { left: 83.4, top: 4.9, width: 16, isCentered: false }
           },
           {
             src: 'journe 1/2.png',
@@ -12696,7 +13816,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 86 }
+            valBtnPos: { left: 50.4, top: 87, width: 24, isCentered: true },
+            backBtnPos: { left: 3.4, top: 3.6, width: 16, isCentered: false },
+            homeBtnPos: { left: 84.9, top: 2.7, width: 16, isCentered: false }
           },
           {
             src: 'journe 1/3.png',
@@ -13741,7 +14863,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           valBtn.style.display = 'block';
           valBtn.style.pointerEvents = 'none'; // prevents boundary flutter when scaling
           valBtn.style.transformOrigin = 'center center';
-          valBtn.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
           if (activity.valBtnPos.box) {
             btnWrapper.style.left = activity.valBtnPos.left + '%';
@@ -13757,29 +14879,20 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           } else {
             btnWrapper.style.left = activity.valBtnPos.left + '%';
             btnWrapper.style.top = activity.valBtnPos.top + '%';
-            btnWrapper.style.transform = 'translate(-50%, -50%)';
+            if (activity.valBtnPos.isCentered !== false) {
+              btnWrapper.style.transform = 'translate(-50%, -50%)';
+            }
             btnWrapper.style.width = activity.valBtnPos.width ? activity.valBtnPos.width + '%' : '22%';
-          btnWrapper.style.maxWidth = '240px';
-          btnWrapper.style.minWidth = '140px';
             btnWrapper.style.height = 'auto';
             valBtn.style.width = '100%';
             valBtn.style.height = 'auto';
+            valBtn.style.objectFit = 'contain';
           }
 
-          btnWrapper.onmouseenter = () => {
-            valBtn.style.transform = 'scale(1.05)';
-            valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))';
-          };
-          btnWrapper.onmouseleave = () => {
-            valBtn.style.transform = 'scale(1)';
-            valBtn.style.filter = 'brightness(1)';
-          };
-          btnWrapper.onmousedown = () => {
-            valBtn.style.transform = 'scale(0.95)';
-          };
-          btnWrapper.onmouseup = () => {
-            valBtn.style.transform = 'scale(1.05)';
-          };
+          btnWrapper.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))'; };
+          btnWrapper.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
+          btnWrapper.onmousedown = null;
+          btnWrapper.onmouseup = null;
 
           btnWrapper.onclick = () => {
             if (valBtn.getAttribute('data-action') === 'next') {
@@ -13820,12 +14933,14 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.title = 'Précédent';
         btnBack.draggable = false;
         btnBack.style.position = 'absolute';
-        btnBack.style.width = 'clamp(44px, 5.2vw, 68px)';
-        btnBack.style.height = 'clamp(44px, 5.2vw, 68px)';
+        btnBack.style.width = (activity.backBtnPos && activity.backBtnPos.width) ? (activity.backBtnPos.width + '%') : 'clamp(44px, 5.2vw, 68px)';
+        btnBack.style.height = (activity.backBtnPos && activity.backBtnPos.width) ? 'auto' : 'clamp(44px, 5.2vw, 68px)';
         if (activity.backBtnPos) {
           btnBack.style.left = activity.backBtnPos.left + '%';
           btnBack.style.top = activity.backBtnPos.top + '%';
-          btnBack.style.transform = 'translate(-50%, -50%)';
+          if (activity.backBtnPos.isCentered !== false) {
+            btnBack.style.transform = 'translate(-50%, -50%)';
+          }
         } else {
           btnBack.style.top = '3%';
           btnBack.style.left = '3%';
@@ -13834,10 +14949,11 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '30';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = 'scale(0.95) translateY(1px)'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        const backBaseTrans = (activity.backBtnPos && activity.backBtnPos.isCentered !== false) ? 'translate(-50%, -50%)' : '';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (this.currentExIndex > 0) {
@@ -13855,12 +14971,14 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.title = 'Retour à la carte';
         btnHome.draggable = false;
         btnHome.style.position = 'absolute';
-        btnHome.style.width = 'clamp(44px, 5.2vw, 68px)';
-        btnHome.style.height = 'clamp(44px, 5.2vw, 68px)';
+        btnHome.style.width = (activity.homeBtnPos && activity.homeBtnPos.width) ? (activity.homeBtnPos.width + '%') : 'clamp(44px, 5.2vw, 68px)';
+        btnHome.style.height = (activity.homeBtnPos && activity.homeBtnPos.width) ? 'auto' : 'clamp(44px, 5.2vw, 68px)';
         if (activity.homeBtnPos) {
           btnHome.style.left = activity.homeBtnPos.left + '%';
           btnHome.style.top = activity.homeBtnPos.top + '%';
-          btnHome.style.transform = 'translate(-50%, -50%)';
+          if (activity.homeBtnPos.isCentered !== false) {
+            btnHome.style.transform = 'translate(-50%, -50%)';
+          }
         } else {
           btnHome.style.top = '3%';
           btnHome.style.right = '3%';
@@ -13869,10 +14987,11 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '30';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        const homeBaseTrans = (activity.homeBtnPos && activity.homeBtnPos.isCentered !== false) ? 'translate(-50%, -50%)' : '';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -13886,6 +15005,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         requestAnimationFrame(() => {
           wrapper.style.opacity = '1';
           wrapper.style.transform = 'scale(1)';
+          if (window.ButtonStudio && typeof window.ButtonStudio.applySavedOverrides === 'function') {
+            window.ButtonStudio.applySavedOverrides();
+          }
         });
       },
 
@@ -13983,6 +15105,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       },
 
       showJourney1SuccessPopup() {
+        this.stopJourney1Fireworks();
         const CONTINUER_IMAGES = [
           'contiuer/bien joue.png',
           'contiuer/excellent.png',
@@ -14107,6 +15230,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         let isTabVisible = !document.hidden;
         let particles = [];
         let burstTimer = null;
+        const initBurstTimers = [];
         const MAX_PARTICLES = 300;
 
         const resizeCanvas = () => {
@@ -14189,27 +15313,32 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         loop();
 
         // Initial burst triplet
-        setTimeout(() => createBurst(canvas.width * 0.22, canvas.height * 0.30), 80);
-        setTimeout(() => createBurst(canvas.width * 0.78, canvas.height * 0.30), 280);
-        setTimeout(() => createBurst(canvas.width * 0.50, canvas.height * 0.18), 480);
+        initBurstTimers.push(setTimeout(() => createBurst(canvas.width * 0.22, canvas.height * 0.30), 80));
+        initBurstTimers.push(setTimeout(() => createBurst(canvas.width * 0.78, canvas.height * 0.30), 280));
+        initBurstTimers.push(setTimeout(() => createBurst(canvas.width * 0.50, canvas.height * 0.18), 480));
 
-        // Continuous festive bursts while card is showing
+        // Finite festive bursts while card is showing (stops automatically after celebrating to prevent lingering audio/load)
+        let extraBursts = 0;
+        const MAX_EXTRA_BURSTS = 2;
         const scheduleBurst = () => {
-          if (!isRunning) return;
+          if (!isRunning || !modal.isConnected) return;
+          if (extraBursts >= MAX_EXTRA_BURSTS) return;
+          extraBursts++;
           if (isTabVisible && particles.length < MAX_PARTICLES) {
             const x = canvas.width * (0.15 + Math.random() * 0.70);
             const y = canvas.height * (0.15 + Math.random() * 0.40);
             createBurst(x, y);
           }
-          burstTimer = setTimeout(scheduleBurst, 600 + Math.random() * 450);
+          if (extraBursts < MAX_EXTRA_BURSTS) {
+            burstTimer = setTimeout(scheduleBurst, 550 + Math.random() * 300);
+          }
         };
-        burstTimer = setTimeout(scheduleBurst, 900);
+        burstTimer = setTimeout(scheduleBurst, 750);
 
         // Visibilitychange handler to prevent background stacking & freeze
         const handleVisibilityChange = () => {
           if (document.hidden) {
             isTabVisible = false;
-            // Purge existing particles so they don't backlog
             particles = [];
             if (animId) {
               cancelAnimationFrame(animId);
@@ -14218,12 +15347,48 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           } else {
             isTabVisible = true;
             particles = [];
-            if (isRunning && !animId) {
+            if (isRunning && !animId && modal.isConnected) {
               animId = requestAnimationFrame(loop);
             }
           }
         };
         document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        // Robust cleanup closure to guarantee zero audio/timer leak
+        const cleanup = () => {
+          isRunning = false;
+          if (burstTimer) {
+            clearTimeout(burstTimer);
+            burstTimer = null;
+          }
+          initBurstTimers.forEach(t => clearTimeout(t));
+          initBurstTimers.length = 0;
+          if (animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+          window.removeEventListener('resize', resizeCanvas);
+          document.removeEventListener('visibilitychange', handleVisibilityChange);
+          particles = [];
+          if (cardAudio) {
+            try {
+              cardAudio.pause();
+              cardAudio.currentTime = 0;
+            } catch (e) {}
+            cardAudio = null;
+          }
+          if (window.j1CurrentAudio) {
+            try {
+              window.j1CurrentAudio.pause();
+              window.j1CurrentAudio.currentTime = 0;
+            } catch (e) {}
+            window.j1CurrentAudio = null;
+          }
+          if (modal && modal.parentNode) {
+            modal.remove();
+          }
+        };
+        this._j1SuccessCleanup = cleanup;
 
         // Center Celebration Card
         const cardBox = document.createElement('div');
@@ -14237,7 +15402,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
 
         const continueBtn = document.createElement('button');
         continueBtn.className = 'j1-success-continue-btn';
-        continueBtn.setAttribute('title', 'Continuer vers la prochaine activit\u00E9');
+        continueBtn.setAttribute('title', 'Continuer vers la prochaine activité');
         continueBtn.setAttribute('aria-label', 'Continuer');
 
         let clicked = false;
@@ -14255,30 +15420,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           cardBox.style.opacity = '0';
           cardBox.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
 
-          if (cardAudio) {
-            try {
-              cardAudio.pause();
-              cardAudio.currentTime = 0;
-            } catch (e) {}
-            cardAudio = null;
-          }
-          if (window.j1CurrentAudio) {
-            try {
-              window.j1CurrentAudio.pause();
-              window.j1CurrentAudio.currentTime = 0;
-            } catch (e) {}
-            window.j1CurrentAudio = null;
-          }
-
-          isRunning = false;
-          window.removeEventListener('resize', resizeCanvas);
-          document.removeEventListener('visibilitychange', handleVisibilityChange);
-          if (animId) cancelAnimationFrame(animId);
-          if (burstTimer) clearTimeout(burstTimer);
-          particles = [];
+          this.stopJourney1Fireworks();
 
           setTimeout(() => {
-            modal.remove();
             if (fb) fb.style.display = '';
             this.handleJourney1Next();
           }, 240);
@@ -14297,11 +15441,13 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
       },
 
       handleJourney1Next() {
+        this.stopJourney1Fireworks();
         this.currentExIndex++;
         this.loadJourney1Activity();
       },
 
       finishJourney1() {
+        this.stopJourney1Fireworks();
         this.close();
         MapSystem.advanceAfterCompletion(window.currentSelectedLevel || 1);
       },
@@ -14334,6 +15480,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               }
             ],
             needsValidation: false,
+            valBtnPos: { left: 50, top: 92, width: 22 },
             navPos: {
               back: { top: '9.2%', left: '8.75%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
               home: { top: '7.75%', left: '94.15%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' }
@@ -14357,7 +15504,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               { id: 9, group: 3, left: 72.5, top: 72.3, width: 3.2, height: 3.1, box: { left: 70.5, top: 68.5, width: 25.0, height: 10.5 }, correct: false }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 96, width: 22 },
+            valBtnPos: { left: 50, top: 92, width: 22 },
             navPos: {
               back: { top: '8.25%', left: '0.95%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
               home: { top: '7.4%', left: '94.8%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
@@ -14386,7 +15533,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               { id: 9, group: 3, text: 'se présente', left: 74.8, top: 75.5, width: 2.6, height: 2.7, box: { left: 73.2, top: 73.2, width: 20.5, height: 8.5 }, correct: true }
             ],
             needsValidation: true,
-            valBtnPos: { left: 41.4, top: 97.3, width: 19.3, height: 6.9, box: true },
+            valBtnPos: { left: 50, top: 92, width: 22 },
             navPos: {
               back: { top: '9.2%', left: '2.05%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
               home: { top: '8.55%', left: '97.05%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
@@ -14412,7 +15559,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               { id: 9, group: 3, text: 'Caroline se présente au vendeur.', left: 73.4, top: 68.4, width: 2.1, height: 4.1, box: { left: 71.5, top: 65.5, width: 25.5, height: 9.5 }, correct: false }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 96, width: 22 },
+            valBtnPos: { left: 50, top: 92, width: 22 },
             navPos: {
               back: { top: '6.15%', left: '2.15%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' },
               home: { top: '7.15%', left: '96.8%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
@@ -14427,7 +15574,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             ],
             hintBox: { left: 61.6, top: 28.5, width: 31.5, height: 31.8 },
             needsValidation: true,
-            valBtnPos: { left: 50, top: 96, width: 22 },
+            valBtnPos: { left: 50, top: 92, width: 22 },
             navPos: {
               back: { top: '6.55%', left: '1.7%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' },
               home: { top: '5.1%', left: '93.3%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
@@ -14466,6 +15613,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         wrapper.style.flexDirection = 'column';
 
         const imgContainer = document.createElement('div');
+        imgContainer.id = 'j2-img-container';
         imgContainer.style.position = 'relative';
         imgContainer.style.display = 'inline-block';
         imgContainer.style.maxWidth = '95vw';
@@ -14892,44 +16040,23 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           valBtn.style.display = 'block';
           valBtn.style.pointerEvents = 'none';
           valBtn.style.transformOrigin = 'center center';
-          valBtn.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
-          if (activity.valBtnPos.box) {
-            btnWrapper.style.left = activity.valBtnPos.left + '%';
-            btnWrapper.style.top = activity.valBtnPos.top + '%';
-            btnWrapper.style.width = activity.valBtnPos.width + '%';
-            btnWrapper.style.height = activity.valBtnPos.height + '%';
-            btnWrapper.style.transform = 'none';
-            btnWrapper.style.display = 'flex';
-            btnWrapper.style.alignItems = 'center';
-            btnWrapper.style.justifyContent = 'center';
-            valBtn.style.width = '100%';
-            valBtn.style.height = '100%';
-            valBtn.style.objectFit = 'contain';
-          } else {
-            btnWrapper.style.left = activity.valBtnPos.left + '%';
-            btnWrapper.style.top = activity.valBtnPos.top + '%';
-            btnWrapper.style.transform = 'translate(-50%, -50%)';
-            btnWrapper.style.width = activity.valBtnPos.width ? activity.valBtnPos.width + '%' : 'calc(var(--img-width) * 0.20)';
-            btnWrapper.style.height = 'auto';
-            valBtn.style.width = '100%';
-            valBtn.style.height = 'auto';
-          }
+          btnWrapper.style.left = (activity.valBtnPos.left !== undefined ? activity.valBtnPos.left : 50) + '%';
+          btnWrapper.style.top = (activity.valBtnPos.top !== undefined ? activity.valBtnPos.top : 92) + '%';
+          btnWrapper.style.transform = 'translate(-50%, -50%)';
 
-          btnWrapper.onmouseenter = () => {
-            valBtn.style.transform = 'scale(1.05)';
-            valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))';
-          };
-          btnWrapper.onmouseleave = () => {
-            valBtn.style.transform = 'scale(1)';
-            valBtn.style.filter = 'brightness(1)';
-          };
-          btnWrapper.onmousedown = () => {
-            valBtn.style.transform = 'scale(0.95)';
-          };
-          btnWrapper.onmouseup = () => {
-            valBtn.style.transform = 'scale(1.05)';
-          };
+          // Normalized width relative to container height (consistent across square & widescreen)
+          const valWidth = activity.valBtnPos.width || 22;
+          btnWrapper.style.width = 'calc(var(--img-height, 600px) * ' + (valWidth / 100) + ')';
+          btnWrapper.style.height = 'auto';
+          valBtn.style.width = '100%';
+          valBtn.style.height = 'auto';
+
+          btnWrapper.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))'; };
+          btnWrapper.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
+          btnWrapper.onmousedown = null;
+          btnWrapper.onmouseup = null;
 
           btnWrapper.onclick = () => {
             if (valBtn.getAttribute('data-action') === 'next') {
@@ -14957,6 +16084,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         const navHomePos = (activity.navPos && activity.navPos.home) || { top: '3%', right: '3%' };
 
         const btnBack = document.createElement('img');
+        btnBack.id = 'j2-btn-back';
         window.setOptimizedImgSrc(btnBack, 'journe 1/back botten.png');
         btnBack.alt = 'Précédent';
         btnBack.title = 'Précédent';
@@ -14971,10 +16099,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '30';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (this.currentExIndex > 0) {
@@ -14987,6 +16115,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         imgContainer.appendChild(btnBack);
 
         const btnHome = document.createElement('img');
+        btnHome.id = 'j2-btn-home';
         window.setOptimizedImgSrc(btnHome, 'journe 1/home botten.png');
         btnHome.alt = 'Accueil';
         btnHome.title = 'Retour à la carte';
@@ -15002,10 +16131,10 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '30';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -15019,6 +16148,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
         requestAnimationFrame(() => {
           wrapper.style.opacity = '1';
           wrapper.style.transform = 'scale(1)';
+          if (window.ButtonStudio && typeof window.ButtonStudio.applySavedOverrides === 'function') {
+            window.ButtonStudio.applySavedOverrides();
+          }
         });
       },
 
@@ -17682,7 +18814,7 @@ showJourney2EndCelebration() {
           valBtn.style.cursor = 'pointer';
           valBtn.style.pointerEvents = 'none';
           valBtn.style.transformOrigin = 'center center';
-          valBtn.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
           btnWrapper.style.left = activity.valBtnPos.left + '%';
           btnWrapper.style.top = activity.valBtnPos.top + '%';
@@ -17694,20 +18826,10 @@ showJourney2EndCelebration() {
           valBtn.style.width = '100%';
           valBtn.style.height = 'auto';
 
-          btnWrapper.onmouseenter = () => {
-            valBtn.style.transform = 'scale(1.05)';
-            valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))';
-          };
-          btnWrapper.onmouseleave = () => {
-            valBtn.style.transform = 'scale(1)';
-            valBtn.style.filter = 'brightness(1)';
-          };
-          btnWrapper.onmousedown = () => {
-            valBtn.style.transform = 'scale(0.95)';
-          };
-          btnWrapper.onmouseup = () => {
-            valBtn.style.transform = 'scale(1.05)';
-          };
+          btnWrapper.onmouseenter = () => { valBtn.style.filter = 'brightness(1.08) drop-shadow(0 4px 8px rgba(0,0,0,0.25))'; };
+          btnWrapper.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
+          btnWrapper.onmousedown = null;
+          btnWrapper.onmouseup = null;
 
           btnWrapper.onclick = () => {
             if (valBtn.getAttribute('data-action') === 'next') {
@@ -17749,10 +18871,10 @@ showJourney2EndCelebration() {
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '30';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (window.j3CurrentAudio) {
@@ -17787,10 +18909,10 @@ showJourney2EndCelebration() {
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '30';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -18631,6 +19753,7 @@ showJourney2EndCelebration() {
         wrapper.style.flexDirection = 'column';
 
         const imgContainer = document.createElement('div');
+        imgContainer.id = 'j4-img-container';
         imgContainer.style.position = 'relative';
         imgContainer.style.display = 'inline-block';
         imgContainer.style.maxWidth = '95vw';
@@ -18935,10 +20058,10 @@ showJourney2EndCelebration() {
           valBtn.style.width = 'calc(var(--img-width) * 0.20)';
           valBtn.style.height = 'auto';
           valBtn.style.display = 'block';
-          valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
-          valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.03)'; valBtn.style.filter = 'brightness(1.05)'; };
-          valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+          valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.05)'; };
+          valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
           valBtn.onclick = () => {
             if (valBtn.getAttribute('data-action') === 'next') {
@@ -18979,10 +20102,10 @@ showJourney2EndCelebration() {
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '30';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnBack.onmousedown = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.onmousedown = null;
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (window.j4CurrentAudio) {
@@ -19018,10 +20141,10 @@ showJourney2EndCelebration() {
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '30';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
-        btnHome.onmousedown = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(0.95) translateY(1px)'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.onmousedown = null;
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -19836,6 +20959,18 @@ showJourney2EndCelebration() {
       loadJourney5Activity() {
         const JOURNEY_5_POPUPS = [
           {
+            src: 'journe 5/1.png',
+            type: 'info',
+            hotspots: [
+              { id: 'start_btn', left: 41.5, top: 76.5, width: 52.0, height: 17.5, action: 'next' }
+            ],
+            needsValidation: false,
+            navPos: {
+              back: { top: '6.5%', left: '6.0%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' },
+              home: { top: '6.5%', left: '94.0%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
+            }
+          },
+          {
             src: 'journe 5/2.png',
             type: 'verb-pairing',
             verbs: [
@@ -19982,6 +21117,7 @@ showJourney2EndCelebration() {
         wrapper.style.flexDirection = 'column';
 
         const imgContainer = document.createElement('div');
+        imgContainer.id = 'j5-img-container';
         imgContainer.style.position = 'relative';
         imgContainer.style.display = 'inline-block';
         imgContainer.style.maxWidth = '95vw';
@@ -20009,6 +21145,47 @@ showJourney2EndCelebration() {
           }
         });
         ro.observe(img);
+
+        if (activity.type === 'info') {
+          if (activity.hotspots) {
+            activity.hotspots.forEach(spot => {
+              const btn = document.createElement('div');
+              btn.id = spot.id || 'j5-info-spot';
+              btn.style.position = 'absolute';
+              btn.style.left = spot.left + '%';
+              btn.style.top = spot.top + '%';
+              btn.style.width = spot.width + '%';
+              btn.style.height = spot.height + '%';
+              btn.style.cursor = 'pointer';
+              btn.style.borderRadius = '50px';
+              btn.style.zIndex = '25';
+              btn.style.transition = 'box-shadow 0.2s ease, transform 0.1s ease';
+
+              btn.onmouseenter = () => {
+                btn.style.boxShadow = '0 0 16px rgba(251, 146, 60, 0.7)';
+              };
+              btn.onmouseleave = () => {
+                btn.style.boxShadow = 'none';
+              };
+              btn.onmousedown = () => {
+                btn.style.transform = 'scale(0.98)';
+              };
+              btn.onmouseup = () => {
+                btn.style.transform = 'scale(1)';
+              };
+
+              btn.onclick = (e) => {
+                e.stopPropagation();
+                if (spot.action === 'next') {
+                  this.handleJourney5Next();
+                } else if (spot.action === 'close') {
+                  this.close();
+                }
+              };
+              imgContainer.appendChild(btn);
+            });
+          }
+        }
 
         if (activity.type === 'verb-pairing') {
           const state = this.currentActivityState;
@@ -20425,10 +21602,10 @@ showJourney2EndCelebration() {
           valBtn.style.width = activity.valBtnPos.width ? ('calc(var(--img-width) * ' + (activity.valBtnPos.width / 100) + ')') : 'calc(var(--img-width) * 0.17)';
           valBtn.style.height = 'auto';
           valBtn.style.display = 'block';
-          valBtn.style.transition = 'transform 0.15s ease, filter 0.15s ease';
+          valBtn.style.transition = 'filter 0.15s ease';
 
-          valBtn.onmouseenter = () => { valBtn.style.transform = 'scale(1.04)'; valBtn.style.filter = 'brightness(1.05)'; };
-          valBtn.onmouseleave = () => { valBtn.style.transform = 'scale(1)'; valBtn.style.filter = 'brightness(1)'; };
+          valBtn.onmouseenter = () => { valBtn.style.filter = 'brightness(1.05)'; };
+          valBtn.onmouseleave = () => { valBtn.style.filter = 'brightness(1)'; };
 
           valBtn.onclick = () => {
             if (valBtn.getAttribute('data-action') === 'next') {
@@ -20469,9 +21646,9 @@ showJourney2EndCelebration() {
         btnBack.style.cursor = 'pointer';
         btnBack.style.zIndex = '30';
         btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnBack.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnBack.onmouseenter = () => { btnBack.style.transform = (navBackPos.transform ? navBackPos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnBack.onmouseleave = () => { btnBack.style.transform = navBackPos.transform || 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnBack.style.transition = 'filter 0.15s ease';
+        btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
         btnBack.onclick = (e) => {
           e.stopPropagation();
           if (window.j5CurrentAudio) {
@@ -20507,9 +21684,9 @@ showJourney2EndCelebration() {
         btnHome.style.cursor = 'pointer';
         btnHome.style.zIndex = '30';
         btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))';
-        btnHome.style.transition = 'transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease';
-        btnHome.onmouseenter = () => { btnHome.style.transform = (navHomePos.transform ? navHomePos.transform + ' ' : '') + 'scale(1.1) translateY(-2px)'; btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
-        btnHome.onmouseleave = () => { btnHome.style.transform = navHomePos.transform || 'scale(1)'; btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
+        btnHome.style.transition = 'filter 0.15s ease';
+        btnHome.onmouseenter = () => { btnHome.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))'; };
+        btnHome.onmouseleave = () => { btnHome.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,0.35))'; };
         btnHome.onclick = (e) => {
           e.stopPropagation();
           this.close();
@@ -21885,17 +23062,9 @@ showJourney2EndCelebration() {
           document.getElementById('btn-check-answer').style.display = 'none';
 
           setTimeout(() => {
+            const completedLevel = window.currentSelectedLevel || 1;
             this.close();
-            MapSystem.state.unlockedLevel = window.currentSelectedLevel + 1;
-            MapSystem.saveProgress();
-            MapSystem.updateVisuals(false);
-            const targetLevel = MAP_LEVELS.find(l => l.id === MapSystem.state.unlockedLevel);
-            if (targetLevel) {
-              MapCamera.focusOn(targetLevel, 1.8, 2000);
-              setTimeout(() => {
-                MapSystem.updateVisuals(true);
-              }, 2100);
-            }
+            MapSystem.advanceAfterCompletion(completedLevel);
           }, 3500);
         } else {
           this.loadExercise();
@@ -22685,8 +23854,8 @@ showJourney2EndCelebration() {
             vbtn.id = 'eval-profile-valider-btn';
             window.setOptimizedImgSrc(vbtn, 'journe 1/valider.png');
             vbtn.style.cssText = 'width: calc(var(--img-width) * 0.22); height: auto; cursor: pointer; display: block; transition: transform 0.15s ease, filter 0.15s ease;';
-            vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.05)'; vbtn.style.filter = 'brightness(1.08)'; };
-            vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'brightness(1)'; };
+            vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08)'; };
+            vbtn.onmouseleave = () => { vbtn.style.filter = 'brightness(1)'; };
             vbtn.onclick = () => {
               playEvalClickSound();
               if (validateFn && validateFn()) {
@@ -22793,8 +23962,8 @@ showJourney2EndCelebration() {
           vbtn.alt = 'Valider';
           vbtn.draggable = false;
           vbtn.style.cssText = 'width: 100%; height: auto; cursor: pointer; display: block; transition: transform 0.15s ease, filter 0.15s ease; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));';
-          vbtn.onmouseenter = () => { vbtn.style.transform = 'scale(1.06)'; vbtn.style.filter = 'brightness(1.08) drop-shadow(0 6px 14px rgba(0,0,0,0.34))'; };
-          vbtn.onmouseleave = () => { vbtn.style.transform = 'scale(1)'; vbtn.style.filter = 'drop-shadow(0 4px 10px rgba(0,0,0,0.28))'; };
+          vbtn.onmouseenter = () => { vbtn.style.filter = 'brightness(1.08) drop-shadow(0 6px 14px rgba(0,0,0,0.34))'; };
+          vbtn.onmouseleave = () => { vbtn.style.filter = 'drop-shadow(0 4px 10px rgba(0,0,0,0.28))'; };
 
           vbtn.onclick = async () => {
             playEvalClickSound();
@@ -22859,9 +24028,9 @@ showJourney2EndCelebration() {
             'filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35))',
             'transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease'
           ].join('; ') + ';';
-          btnBack.onmouseenter = () => { btnBack.style.transform = 'scale(1.1) translateY(-2px)'; btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
-          btnBack.onmouseleave = () => { btnBack.style.transform = 'scale(1)'; btnBack.style.filter = 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))'; };
-          btnBack.onmousedown = () => { btnBack.style.transform = 'scale(0.95) translateY(1px)'; };
+          btnBack.onmouseenter = () => { btnBack.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))'; };
+          btnBack.onmouseleave = () => { btnBack.style.filter = 'drop-shadow(0 4px 10px rgba(0,0,0,0.35))'; };
+          btnBack.onmousedown = null;
           btnBack.onclick = (e) => {
             e.stopPropagation();
             if (this._evalSubmitting) return;
@@ -23583,6 +24752,7 @@ showJourney2EndCelebration() {
   <script src="ambient_life.js"></script>
   <script src="sound_system.js"></script>
   <script src="dev_overlay.js"></script>
+  <script src="button_studio.js"></script>
 </body>
 
 </html>

@@ -18,9 +18,12 @@ npm-debug.log
 
 # Development scripts (NOT for production)
 scratch/
+scripts/*.png
+scripts/*.jpg
+scripts/*.jpeg
 
 # Temporary Chrome profiles
-.chrome_*/
+.chrome*/
 .tmp*/
 
 # Logs

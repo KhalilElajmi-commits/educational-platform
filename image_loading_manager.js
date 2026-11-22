@@ -76,6 +76,7 @@
       'journe 4/end pop up.png'
     ],
     5: [
+      'journe 5/1.png',
       'journe 5/2.png',
       'journe 5/3.png',
       'journe 5/4.png',
@@ -666,6 +667,9 @@
         const origMethod = exerciseSystem[methodName];
         if (typeof origMethod === 'function') {
           exerciseSystem[methodName] = function() {
+            if (typeof exerciseSystem.stopJourney1Fireworks === 'function') {
+              exerciseSystem.stopJourney1Fireworks();
+            }
             const idx = this.currentExIndex || 0;
             if (self.isActivityReady(lvl, idx)) {
               return origMethod.apply(this, arguments);
