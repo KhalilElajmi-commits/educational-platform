@@ -68,7 +68,19 @@
   function loadOverrides() {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
-      return data ? JSON.parse(data) : {};
+      const parsed = data ? JSON.parse(data) : {};
+      // Purge any contaminated *_default fallback keys so they can NEVER bleed across activities!
+      let cleaned = false;
+      Object.keys(parsed).forEach(k => {
+        if (k.endsWith('_default')) {
+          delete parsed[k];
+          cleaned = true;
+        }
+      });
+      if (cleaned) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
+      }
+      return parsed;
     } catch (e) {
       return {};
     }
@@ -268,13 +280,16 @@
     const eRect = el.getBoundingClientRect();
     if (!cRect.width || !cRect.height) return null;
 
-    const isCentered = el.style.transform ? /translate(-50%,s*-50%)/i.test(el.style.transform) : true;
+    // Check if element is centered via translate(-50%, -50%)
+    const tf = el.style.transform || '';
+    const isCentered = /translate\s*\(\s*-?50%\s*,\s*-?50%\s*\)/i.test(tf) ||
+                       (!tf && el.style.left && el.style.left.includes('%') && el.style.top && el.style.top.includes('%'));
 
     let leftPct, topPct;
     const rawLeft = parseFloat(el.style.left);
     const rawTop = parseFloat(el.style.top);
 
-    if (!isNaN(rawLeft) && !isNaN(rawTop)) {
+    if (!isNaN(rawLeft) && !isNaN(rawTop) && el.style.left && el.style.left.includes('%') && el.style.top && el.style.top.includes('%')) {
       leftPct = round2(rawLeft);
       topPct = round2(rawTop);
     } else {
@@ -369,13 +384,8 @@
   }
 
   function setOverrideForCurrent(targetType, metrics) {
-    const es = window.ExerciseSystem;
-    const lvl = es && es.currentLevelId !== undefined ? es.currentLevelId : 2;
     const actKey = getCurrentActivityKey();
-    const journeyKey = `j${lvl}_default`;
-
     if (!state.overrides[actKey]) state.overrides[actKey] = {};
-    if (!state.overrides[journeyKey]) state.overrides[journeyKey] = {};
 
     const data = {
       left: round2(metrics.left),
@@ -384,64 +394,57 @@
       isCentered: metrics.isCentered !== false
     };
 
+    // STRICT ISOLATION: Save ONLY for this specific activity!
+    // Never auto-pollute or bleed into other activities.
     state.overrides[actKey][targetType] = data;
-    // Auto-save as Journey default fallback so all activities remember this position!
-    state.overrides[journeyKey][targetType] = { ...data };
-
     saveOverrides();
+    updateCodePreview();
+    updateActivityInfo();
   }
 
   function registerCurrentScreenButtons() {
     scanButtons();
-    const es = window.ExerciseSystem;
-    const lvl = es && es.currentLevelId !== undefined ? es.currentLevelId : 2;
     const actKey = getCurrentActivityKey();
-    const journeyKey = `j${lvl}_default`;
-
     if (!state.overrides[actKey]) state.overrides[actKey] = {};
-    if (!state.overrides[journeyKey]) state.overrides[journeyKey] = {};
 
+    let registeredCount = 0;
     ['back', 'home', 'val'].forEach(t => {
-      // If an override was already explicitly recorded for this target, keep it!
-      if (state.overrides[actKey] && state.overrides[actKey][t]) {
-        state.overrides[journeyKey][t] = { ...state.overrides[actKey][t] };
-        return;
-      }
-
       const el = state.detected[t];
       if (el) {
         const parent = el.offsetParent || state.detected.container;
         if (parent) {
           const m = getElementMetrics(el, parent);
           if (m) {
-            const data = {
+            state.overrides[actKey][t] = {
               left: m.left,
               top: m.top,
               width: m.width,
               isCentered: m.isCentered !== false
             };
-            state.overrides[actKey][t] = data;
-            state.overrides[journeyKey][t] = { ...data };
+            registeredCount++;
           }
         }
       }
     });
 
     saveOverrides();
+    updateCodePreview();
+    updateActivityInfo();
+    return registeredCount;
   }
 
   function applyCurrentToAllActivitiesInJourney() {
     registerCurrentScreenButtons();
     const es = window.ExerciseSystem;
-    const lvl = es && es.currentLevelId !== undefined ? es.currentLevelId : 2;
+    const lvl = es && es.currentLevelId !== undefined ? es.currentLevelId : (window.currentSelectedLevel || 2);
     const curKey = getCurrentActivityKey();
-    const curOverrides = state.overrides[curKey] || state.overrides[`j${lvl}_default`];
-    if (!curOverrides) {
-      showToast('No overrides yet for current screen');
+    const curOverrides = state.overrides[curKey];
+    if (!curOverrides || Object.keys(curOverrides).length === 0) {
+      showToast('⚠️ No overrides yet for current screen');
       return;
     }
 
-    // Apply current layout to all activities in this journey (exercises 0 to 7)
+    // Explicitly duplicate current layout across activities in this journey (exercises 0 to 7)
     for (let i = 0; i < 8; i++) {
       const k = `j${lvl}_ex${i}`;
       if (!state.overrides[k]) state.overrides[k] = {};
@@ -453,21 +456,20 @@
     }
 
     saveOverrides();
-    showToast(`Registered layout for all activities in Journey ${lvl}! 🚀`);
+    showToast(`⚡ Layout copied to all activities in Journey ${lvl}!`);
   }
 
   function applySavedOverrides() {
     if (!state.autoApplyOverrides) return;
-    const es = window.ExerciseSystem;
-    const lvl = es && es.currentLevelId !== undefined ? es.currentLevelId : (window.currentSelectedLevel || 'main');
     const actKey = getCurrentActivityKey();
-    const actOverrides = state.overrides[actKey] || {};
-    const journeyOverrides = state.overrides[`j${lvl}_default`] || {};
+    const actOverrides = state.overrides[actKey];
+    // If this specific activity has NO registered overrides, do NOT touch buttons!
+    // This guarantees that Activity 2 never copies Activity 1 unless explicitly requested.
+    if (!actOverrides || Object.keys(actOverrides).length === 0) return;
 
     scanButtons();
     ['back', 'home', 'val'].forEach(t => {
-      // Act-specific override takes priority; otherwise use Journey-level default position
-      const override = actOverrides[t] || journeyOverrides[t];
+      const override = actOverrides[t];
       if (override && state.detected[t]) {
         applyMetricsToElement(state.detected[t], override);
       }
@@ -552,7 +554,8 @@
         pointer-events: none;
         transform: scale(0.95) translateY(10px);
       }
-      #bs-panel.minimized .bs-body {
+      #bs-panel.minimized .bs-body,
+      #bs-panel.minimized .bs-footer {
         display: none !important;
       }
 
@@ -1133,6 +1136,13 @@
           <button class="bs-btn bs-btn-danger" id="bs-btn-clear-all">🧹 Clear Overrides</button>
         </div>
       </div>
+
+      <!-- Sticky Master Registration Footer -->
+      <div class="bs-footer" style="padding: 10px 14px; background: rgba(30, 41, 59, 0.95); border-top: 1px solid rgba(148, 163, 184, 0.25); display: flex; gap: 8px;">
+        <button class="bs-btn" id="bs-btn-register-now" style="flex: 1; padding: 11px 16px; font-size: 13px; font-weight: 800; background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45); border-radius: 8px; border: none; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.3px; transition: transform 0.1s, filter 0.1s;" title="Save and register current button positions and sizes for THIS activity">
+          💾 Register This Activity (Instant Save)
+        </button>
+      </div>
     `;
 
     document.body.appendChild(panel);
@@ -1320,6 +1330,18 @@
     dom.panel.querySelector('#bs-btn-down').onclick = () => nudge(0, state.nudgeStep);
     dom.panel.querySelector('#bs-btn-left').onclick = () => nudge(-state.nudgeStep, 0);
     dom.panel.querySelector('#bs-btn-right').onclick = () => nudge(state.nudgeStep, 0);
+
+    // 4.5 Direct Instant Register Button
+    const regBtn = dom.panel.querySelector('#bs-btn-register-now');
+    if (regBtn) {
+      regBtn.onclick = () => {
+        const count = registerCurrentScreenButtons();
+        regBtn.style.transform = 'scale(0.96)';
+        setTimeout(() => { regBtn.style.transform = ''; }, 120);
+        const info = getActivityDisplayInfo();
+        showToast(`💾 Registered ${count} buttons for ${info.title} ${info.sub}!`);
+      };
+    }
 
     // 5. Presets
     dom.panel.querySelectorAll('.bs-preset-btn').forEach(btn => {
@@ -1680,7 +1702,12 @@
 
   function updateActivityInfo() {
     const info = getActivityDisplayInfo();
-    dom.actInfo.textContent = `${info.title} • ${info.sub}`;
+    const actKey = getCurrentActivityKey();
+    const hasOverrides = state.overrides[actKey] && Object.keys(state.overrides[actKey]).length > 0;
+    const badge = hasOverrides 
+      ? `<span style="display:inline-block; margin-left:6px; padding:1px 6px; background:#059669; color:#fff; border-radius:4px; font-size:10px; font-weight:800;">✓ REGISTERED</span>`
+      : `<span style="display:inline-block; margin-left:6px; padding:1px 6px; background:#475569; color:#cbd5e1; border-radius:4px; font-size:10px;">DEFAULT</span>`;
+    dom.actInfo.innerHTML = `${info.title} • ${info.sub} ${badge}`;
   }
 
   // ══════════════════════════════ CODE GENERATION ══════════════════════════════
@@ -1857,25 +1884,79 @@
 
   // ══════════════════════════════ SYSTEM HOOKS & OBSERVER ══════════════════════
   function hookExerciseSystem() {
-    // Check periodically for navigation or DOM updates
     let lastActKey = getCurrentActivityKey();
+
+    const applyWithRetries = () => {
+      if (!state.autoApplyOverrides) return;
+      applySavedOverrides();
+      // Retry at 40ms, 120ms, and 280ms to catch async DOM elements and image resize settling
+      setTimeout(applySavedOverrides, 40);
+      setTimeout(applySavedOverrides, 120);
+      setTimeout(applySavedOverrides, 280);
+    };
 
     const checkState = () => {
       const curKey = getCurrentActivityKey();
       if (curKey !== lastActKey) {
         lastActKey = curKey;
-        if (state.autoApplyOverrides) {
-          applySavedOverrides();
-        }
+        applyWithRetries();
         if (state.isOpen) {
-          updateActivityInfo();
-          scanButtons();
-          syncPositionToHUD();
-          refreshOverlayBox();
-          updateCodePreview();
+          setTimeout(() => {
+            updateActivityInfo();
+            scanButtons();
+            syncPositionToHUD();
+            refreshOverlayBox();
+            updateCodePreview();
+          }, 50);
         }
       }
     };
+
+    // Deep hook directly into window.ExerciseSystem methods
+    const attachHooks = () => {
+      const es = window.ExerciseSystem;
+      if (!es) return;
+
+      if (typeof es.open === 'function' && !es.open.__bsHooked) {
+        const origOpen = es.open;
+        es.open = function(...args) {
+          const res = origOpen.apply(this, args);
+          lastActKey = getCurrentActivityKey();
+          requestAnimationFrame(applyWithRetries);
+          return res;
+        };
+        es.open.__bsHooked = true;
+      }
+
+      for (let j = 1; j <= 8; j++) {
+        const mName = `loadJourney${j}Activity`;
+        if (typeof es[mName] === 'function' && !es[mName].__bsHooked) {
+          const orig = es[mName];
+          es[mName] = function(...args) {
+            const res = orig.apply(this, args);
+            lastActKey = getCurrentActivityKey();
+            requestAnimationFrame(applyWithRetries);
+            return res;
+          };
+          es[mName].__bsHooked = true;
+        }
+
+        const nextName = `handleJourney${j}Next`;
+        if (typeof es[nextName] === 'function' && !es[nextName].__bsHooked) {
+          const origNext = es[nextName];
+          es[nextName] = function(...args) {
+            const res = origNext.apply(this, args);
+            lastActKey = getCurrentActivityKey();
+            requestAnimationFrame(applyWithRetries);
+            return res;
+          };
+          es[nextName].__bsHooked = true;
+        }
+      }
+    };
+
+    attachHooks();
+    setInterval(attachHooks, 800);
 
     // Hook window resize
     window.addEventListener('resize', () => {
@@ -1889,8 +1970,8 @@
     });
     observer.observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 
-    // Initial check
-    setInterval(checkState, 600);
+    // Periodic check
+    setInterval(checkState, 350);
   }
 
   // ══════════════════════════════ INITIALIZATION ══════════════════════════════
