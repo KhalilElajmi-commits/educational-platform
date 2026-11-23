@@ -13914,6 +13914,149 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             backBtnPos: { left: 10.75, top: 11.5 }
           },
           {
+            src: 'journe 1/7.png',
+            type: 'match',
+            left: [
+              { id: 'l0', text: 'Les élèves', left: 10.5, top: 34.0, width: 23.5, height: 8.5, dotX: 34.6, dotY: 37.4, colorIdx: 0 },
+              { id: 'l1', text: 'La maîtresse', left: 10.5, top: 46.0, width: 23.5, height: 8.5, dotX: 34.6, dotY: 49.9, colorIdx: 1 },
+              { id: 'l2', text: 'Le directeur', left: 10.5, top: 58.0, width: 23.5, height: 8.5, dotX: 34.6, dotY: 62.5, colorIdx: 2 },
+              { id: 'l3', text: 'Les enfants', left: 10.5, top: 70.0, width: 23.5, height: 8.5, dotX: 34.6, dotY: 75.2, colorIdx: 3 }
+            ],
+            right: [
+              { id: 'r0', text: 'accueille les parents.', left: 45.0, top: 34.0, width: 44.5, height: 8.5, dotX: 44.8, dotY: 37.5 },
+              { id: 'r1', text: 'rangent leurs cartables.', left: 45.0, top: 46.0, width: 44.5, height: 8.5, dotX: 44.8, dotY: 49.9 },
+              { id: 'r2', text: 'jouent dans la cour.', left: 45.0, top: 58.0, width: 44.5, height: 8.5, dotX: 44.8, dotY: 62.5 },
+              { id: 'r3', text: 'écrit la date au tableau.', left: 45.0, top: 70.0, width: 44.5, height: 8.5, dotX: 44.8, dotY: 75.2 }
+            ],
+            matches: {
+              'l0': ['r1', 'r2'],
+              'l1': 'r3',
+              'l2': 'r0',
+              'l3': ['r1', 'r2']
+            },
+            needsValidation: true,
+            valBtnPos: { left: 50.5, top: 92, width: 22 }
+          },
+          {
+            src: 'journe 1/8.png',
+            type: 'j1-reorder',
+            sentences: [
+              {
+                id: 's1',
+                num: '1.',
+                words: [
+                  { id: 's1_w1', text: 'école', left: 29.5, top: 27.5, width: 8.5, height: 4.2 },
+                  { id: 's1_w2', text: 'à', left: 39.8, top: 27.5, width: 4.5, height: 4.2 },
+                  { id: 's1_w3', text: 'vais', left: 45.5, top: 27.5, width: 7.2, height: 4.2 },
+                  { id: 's1_w4', text: 'Je', left: 54.5, top: 27.5, width: 5.5, height: 4.2 },
+                  { id: 's1_w5', text: "l'", left: 61.2, top: 27.5, width: 4.0, height: 4.2 },
+                  { id: 's1_w6', text: 'matin', left: 66.5, top: 27.5, width: 10.0, height: 4.2 },
+                  { id: 's1_w7', text: 'Chaque', left: 78.5, top: 27.5, width: 12.5, height: 4.2 }
+                ],
+                correctOrder: ['s1_w7', 's1_w6', 's1_w4', 's1_w3', 's1_w2', 's1_w5', 's1_w1'],
+                altOrder: ['s1_w7', 's1_w6', 's1_w3', 's1_w4', 's1_w2', 's1_w5', 's1_w1'],
+                displayBox: { left: 26.5, top: 33.2, width: 64.5, height: 4.6 }
+              },
+              {
+                id: 's2',
+                num: '2.',
+                words: [
+                  { id: 's2_w1', text: 'tableau', left: 29.5, top: 43.0, width: 12.5, height: 4.2 },
+                  { id: 's2_w2', text: 'écrit', left: 44.5, top: 43.0, width: 8.0, height: 4.2 },
+                  { id: 's2_w3', text: 'La', left: 54.5, top: 43.0, width: 5.5, height: 4.2 },
+                  { id: 's2_w4', text: 'au', left: 61.5, top: 43.0, width: 5.5, height: 4.2 },
+                  { id: 's2_w5', text: 'maîtresse', left: 68.8, top: 43.0, width: 15.5, height: 4.2 }
+                ],
+                correctOrder: ['s2_w3', 's2_w5', 's2_w2', 's2_w4', 's2_w1'],
+                displayBox: { left: 26.5, top: 48.5, width: 64.5, height: 4.6 }
+              },
+              {
+                id: 's3',
+                num: '3.',
+                words: [
+                  { id: 's3_w1', text: 'cour', left: 29.5, top: 57.8, width: 9.5, height: 4.2 },
+                  { id: 's3_w2', text: 'jouent', left: 40.0, top: 57.8, width: 11.5, height: 4.2 },
+                  { id: 's3_w3', text: 'dans', left: 52.8, top: 57.8, width: 9.0, height: 4.2 },
+                  { id: 's3_w4', text: 'Les', left: 63.5, top: 57.8, width: 7.5, height: 4.2 },
+                  { id: 's3_w5', text: 'élèves', left: 72.0, top: 57.8, width: 11.5, height: 4.2 },
+                  { id: 's3_w6', text: 'la', left: 84.5, top: 57.8, width: 5.5, height: 4.2 }
+                ],
+                correctOrder: ['s3_w4', 's3_w5', 's3_w2', 's3_w3', 's3_w6', 's3_w1'],
+                displayBox: { left: 26.5, top: 63.4, width: 64.5, height: 4.6 }
+              },
+              {
+                id: 's4',
+                num: '4.',
+                words: [
+                  { id: 's4_w1', text: 'cartable', left: 29.5, top: 72.8, width: 12.5, height: 4.2 },
+                  { id: 's4_w2', text: 'prépare', left: 44.5, top: 72.8, width: 11.5, height: 4.2 },
+                  { id: 's4_w3', text: 'mon', left: 58.5, top: 72.8, width: 7.5, height: 4.2 },
+                  { id: 's4_w4', text: 'soir', left: 68.0, top: 72.8, width: 6.5, height: 4.2 },
+                  { id: 's4_w5', text: 'Le', left: 76.0, top: 72.8, width: 5.5, height: 4.2 },
+                  { id: 's4_w6', text: 'je', left: 82.5, top: 72.8, width: 5.5, height: 4.2 }
+                ],
+                correctOrder: ['s4_w5', 's4_w4', 's4_w6', 's4_w2', 's4_w3', 's4_w1'],
+                displayBox: { left: 26.5, top: 78.4, width: 64.5, height: 4.6 }
+              }
+            ],
+            needsValidation: true,
+            valBtnPos: { left: 50.5, top: 92, width: 22 }
+          },
+          {
+            src: 'journe 1/9.png',
+            type: 'j1-produce',
+            wordBox: [
+              { id: 'w1', text: 'au tableau', left: 49.5, top: 37.0, width: 14.5, height: 7.2 },
+              { id: 'w2', text: 'la maîtresse', left: 65.5, top: 37.0, width: 14.5, height: 7.2 },
+              { id: 'w3', text: 'lit', left: 81.5, top: 37.0, width: 10.5, height: 7.2 },
+              { id: 'w4', text: 'écrit', left: 49.5, top: 46.5, width: 14.5, height: 7.2 },
+              { id: 'w5', text: 'un livre', left: 65.5, top: 46.5, width: 14.5, height: 7.2 },
+              { id: 'w6', text: 'Sami', left: 81.5, top: 46.5, width: 10.5, height: 7.2 },
+              { id: 'w7', text: 'La maîtresse', left: 49.5, top: 55.5, width: 14.5, height: 7.2 },
+              { id: 'w8', text: 'Les élèves', left: 65.5, top: 55.5, width: 14.5, height: 7.2 },
+              { id: 'w9', text: 'écoutent', left: 81.5, top: 55.5, width: 10.5, height: 7.2 }
+            ],
+            inputs: [
+              { id: 'line1', left: 14.0, top: 67.5, width: 76.0, height: 5.0, placeholder: '1. Écris la première phrase...' },
+              { id: 'line2', left: 14.0, top: 75.5, width: 76.0, height: 5.0, placeholder: '2. Écris la deuxième phrase...' },
+              { id: 'line3', left: 14.0, top: 83.5, width: 76.0, height: 5.0, placeholder: '3. Écris la troisième phrase...' }
+            ],
+            validSentences: [
+              ['la maitresse ecrit au tableau', 'la maitresse ecrit la date au tableau'],
+              ['sami lit un livre', 'sami lit son livre'],
+              ['les eleves ecoutent la maitresse', 'les eleves ecoutent attentivement', 'les eleves ecoutent']
+            ],
+            needsValidation: true,
+            valBtnPos: { left: 50.5, top: 93, width: 22 }
+          },
+          {
+            src: 'journe 1/10.png',
+            type: 'grouped-choice',
+            circleSelection: true,
+            groups: [
+              ['q1_left', 'q1_right'],
+              ['q2_left', 'q2_right'],
+              ['q3_left', 'q3_right'],
+              ['q4_left', 'q4_right']
+            ],
+            options: [
+              // Row a
+              { id: 'q1_left', group: 0, left: 23.5, top: 31.0, width: 33.0, height: 11.5, circle: { left: 29.8, top: 33.5 }, correct: true },
+              { id: 'q1_right', group: 0, left: 58.5, top: 31.0, width: 33.0, height: 11.5, circle: { left: 63.8, top: 33.5 }, correct: false },
+              // Row b
+              { id: 'q2_left', group: 1, left: 23.5, top: 46.0, width: 33.0, height: 11.5, circle: { left: 29.8, top: 48.5 }, correct: false },
+              { id: 'q2_right', group: 1, left: 58.5, top: 46.0, width: 33.0, height: 11.5, circle: { left: 63.8, top: 48.5 }, correct: true },
+              // Row c
+              { id: 'q3_left', group: 2, left: 23.5, top: 61.0, width: 33.0, height: 11.5, circle: { left: 29.8, top: 64.0 }, correct: true },
+              { id: 'q3_right', group: 2, left: 58.5, top: 61.0, width: 33.0, height: 11.5, circle: { left: 63.8, top: 64.0 }, correct: false },
+              // Row d
+              { id: 'q4_left', group: 3, left: 23.5, top: 76.0, width: 33.0, height: 11.5, circle: { left: 29.8, top: 79.0 }, correct: true },
+              { id: 'q4_right', group: 3, left: 58.5, top: 76.0, width: 33.0, height: 11.5, circle: { left: 63.8, top: 79.0 }, correct: false }
+            ],
+            needsValidation: true,
+            valBtnPos: { left: 50.5, top: 92, width: 22 }
+          },
+          {
             src: 'journe 1/end journe 1.png',
             type: 'info',
             needsValidation: false,
@@ -14445,7 +14588,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
                   const leftEl = isLeft ? btn : targetEntry.el;
                   const rightEl = isLeft ? targetEntry.el : btn;
 
-                  if (activity.matches[leftOpt.id] === rightOpt.id) {
+                  const matchTarget = activity.matches[leftOpt.id];
+                  const isPairCorrect = Array.isArray(matchTarget) ? matchTarget.includes(rightOpt.id) : matchTarget === rightOpt.id;
+                  if (isPairCorrect) {
                     drawConnection(leftOpt, rightOpt, leftEl, rightEl);
                   } else {
                     window.j1GentleShake(btn);
@@ -14486,7 +14631,9 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
                   const leftEl = isLeft ? btn : activeSelection.el;
                   const rightEl = isLeft ? activeSelection.el : btn;
 
-                  if (activity.matches[leftOpt.id] === rightOpt.id) {
+                  const matchTarget = activity.matches[leftOpt.id];
+                  const isPairCorrect = Array.isArray(matchTarget) ? matchTarget.includes(rightOpt.id) : matchTarget === rightOpt.id;
+                  if (isPairCorrect) {
                     drawConnection(leftOpt, rightOpt, leftEl, rightEl);
                   } else {
                     window.j1GentleShake(btn);
@@ -14834,6 +14981,284 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           });
         }
 
+        if (activity.type === 'j1-reorder') {
+          this.currentActivityState.reorder = activity.sentences.map(s => ({ id: s.id, picked: [] }));
+
+          activity.sentences.forEach(s => {
+            const state = this.currentActivityState.reorder.find(st => st.id === s.id);
+
+            const disp = document.createElement('div');
+            disp.id = 'j1-reorder-disp-' + s.id;
+            disp.style.position = 'absolute';
+            disp.style.left = s.displayBox.left + '%';
+            disp.style.top = s.displayBox.top + '%';
+            disp.style.width = s.displayBox.width + '%';
+            disp.style.height = s.displayBox.height + '%';
+            disp.style.display = 'flex';
+            disp.style.alignItems = 'center';
+            disp.style.gap = '6px';
+            disp.style.padding = '0 4px';
+            disp.style.zIndex = '22';
+            disp.style.overflowX = 'auto';
+            imgContainer.appendChild(disp);
+
+            const updateDisplay = () => {
+              disp.innerHTML = '';
+              state.picked.forEach((wId, pIdx) => {
+                const wObj = s.words.find(w => w.id === wId);
+                if (!wObj) return;
+                const chip = document.createElement('div');
+                chip.style.display = 'inline-flex';
+                chip.style.alignItems = 'center';
+                chip.style.padding = '3px 9px';
+                chip.style.background = 'linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%)';
+                chip.style.border = '2px solid #16a34a';
+                chip.style.borderRadius = '9999px';
+                chip.style.boxShadow = '0 2px 5px rgba(0,0,0,0.12)';
+                chip.style.fontFamily = "'Quicksand', 'Nunito', sans-serif";
+                chip.style.fontSize = 'calc(var(--img-width) * 0.016)';
+                chip.style.fontWeight = '800';
+                chip.style.color = '#15803d';
+                chip.style.cursor = 'pointer';
+                chip.style.lineHeight = '1.2';
+                chip.style.whiteSpace = 'nowrap';
+                chip.title = 'Cliquer pour retirer ce mot';
+                chip.innerHTML = `<span style="color: #65a30d; font-size: 0.85em; margin-right: 4px;">${pIdx + 1}.</span>${wObj.text}`;
+
+                chip.onclick = (e) => {
+                  e.stopPropagation();
+                  state.picked = state.picked.filter(id => id !== wId);
+                  const wBtn = document.getElementById('j1-wbtn-' + wId);
+                  if (wBtn) {
+                    wBtn.style.background = 'rgba(255, 255, 255, 0.01)';
+                    wBtn.style.border = '2px solid transparent';
+                  }
+                  updateDisplay();
+                };
+                disp.appendChild(chip);
+              });
+            };
+
+            s.words.forEach(w => {
+              const btn = document.createElement('div');
+              btn.id = 'j1-wbtn-' + w.id;
+              btn.style.position = 'absolute';
+              btn.style.left = w.left + '%';
+              btn.style.top = w.top + '%';
+              btn.style.width = w.width + '%';
+              btn.style.height = w.height + '%';
+              btn.style.cursor = 'pointer';
+              btn.style.borderRadius = '8px';
+              btn.style.border = '2px solid transparent';
+              btn.style.background = 'rgba(255, 255, 255, 0.01)';
+              btn.style.transition = 'all 0.18s ease';
+              btn.style.zIndex = '25';
+              btn.title = 'Placer: ' + w.text;
+
+              btn.onmouseenter = () => {
+                if (!state.picked.includes(w.id)) {
+                  btn.style.background = 'rgba(2, 132, 199, 0.15)';
+                  btn.style.border = '2px dashed #0284c7';
+                }
+              };
+              btn.onmouseleave = () => {
+                if (!state.picked.includes(w.id)) {
+                  btn.style.background = 'rgba(255, 255, 255, 0.01)';
+                  btn.style.border = '2px solid transparent';
+                }
+              };
+
+              btn.onclick = () => {
+                if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                  try { window.SoundSystem.playClick(); } catch (_) {}
+                }
+
+                if (state.picked.includes(w.id)) {
+                  state.picked = state.picked.filter(id => id !== w.id);
+                  btn.style.background = 'rgba(255, 255, 255, 0.01)';
+                  btn.style.border = '2px solid transparent';
+                } else {
+                  state.picked.push(w.id);
+                  btn.style.background = 'rgba(22, 163, 74, 0.22)';
+                  btn.style.border = '2px solid #16a34a';
+                  btn.animate([{ transform: 'scale(0.92)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 180 });
+                }
+                updateDisplay();
+              };
+
+              imgContainer.appendChild(btn);
+            });
+          });
+        }
+
+        if (activity.type === 'j1-produce') {
+          this.currentActivityState.produce = ['', '', ''];
+          let activeLineIdx = 0;
+          const inputEls = [];
+
+          activity.inputs.forEach((inp, idx) => {
+            const inputField = document.createElement('input');
+            inputField.type = 'text';
+            inputField.id = 'j1-produce-input-' + idx;
+            inputField.placeholder = inp.placeholder || `${idx + 1}. Écris la phrase...`;
+            inputField.style.position = 'absolute';
+            inputField.style.left = inp.left + '%';
+            inputField.style.top = inp.top + '%';
+            inputField.style.width = inp.width + '%';
+            inputField.style.height = inp.height + '%';
+            inputField.style.background = 'rgba(255, 255, 255, 0.82)';
+            inputField.style.border = idx === 0 ? '2px solid #0284c7' : '1.5px solid rgba(2, 132, 199, 0.35)';
+            inputField.style.borderRadius = '8px';
+            inputField.style.padding = '0 12px';
+            inputField.style.fontFamily = "'Quicksand', 'Nunito', sans-serif";
+            inputField.style.fontSize = 'calc(var(--img-width) * 0.019)';
+            inputField.style.fontWeight = '700';
+            inputField.style.color = '#1e3a8a';
+            inputField.style.outline = 'none';
+            inputField.style.boxSizing = 'border-box';
+            inputField.style.zIndex = '25';
+            inputField.style.transition = 'all 0.2s ease';
+
+            inputField.onfocus = () => {
+              activeLineIdx = idx;
+              inputEls.forEach((el, i) => {
+                el.style.border = i === idx ? '2.5px solid #0284c7' : '1.5px solid rgba(2, 132, 199, 0.35)';
+                el.style.background = i === idx ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.82)';
+              });
+            };
+
+            inputField.oninput = (e) => {
+              this.currentActivityState.produce[idx] = e.target.value;
+            };
+
+            inputEls.push(inputField);
+            imgContainer.appendChild(inputField);
+          });
+
+          activity.wordBox.forEach(w => {
+            const btn = document.createElement('div');
+            btn.style.position = 'absolute';
+            btn.style.left = w.left + '%';
+            btn.style.top = w.top + '%';
+            btn.style.width = w.width + '%';
+            btn.style.height = w.height + '%';
+            btn.style.cursor = 'pointer';
+            btn.style.borderRadius = '10px';
+            btn.style.border = '2px solid transparent';
+            btn.style.background = 'rgba(255, 255, 255, 0.01)';
+            btn.style.transition = 'all 0.18s ease';
+            btn.style.zIndex = '25';
+            btn.title = 'Cliquer pour ajouter au texte: ' + w.text;
+
+            btn.onmouseenter = () => {
+              btn.style.background = 'rgba(2, 132, 199, 0.15)';
+              btn.style.border = '2px dashed #0284c7';
+              btn.style.transform = 'scale(1.03)';
+            };
+            btn.onmouseleave = () => {
+              btn.style.background = 'rgba(255, 255, 255, 0.01)';
+              btn.style.border = '2px solid transparent';
+              btn.style.transform = 'scale(1)';
+            };
+
+            btn.onclick = () => {
+              if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                try { window.SoundSystem.playClick(); } catch (_) {}
+              }
+
+              const targetInput = inputEls[activeLineIdx] || inputEls[0];
+              if (targetInput) {
+                const currentVal = targetInput.value.trim();
+                const newVal = currentVal ? `${currentVal} ${w.text}` : w.text;
+                targetInput.value = newVal;
+                this.currentActivityState.produce[activeLineIdx] = newVal;
+                targetInput.focus();
+                btn.animate([{ transform: 'scale(0.95)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 180 });
+              }
+            };
+
+            imgContainer.appendChild(btn);
+          });
+        }
+
+        if (activity.type === 'grouped-choice') {
+          activity.options.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.id = 'j1-gc-opt-' + opt.id;
+            btn.style.position = 'absolute';
+            btn.style.left = opt.left + '%';
+            btn.style.top = opt.top + '%';
+            btn.style.width = opt.width + '%';
+            btn.style.height = opt.height + '%';
+            btn.style.cursor = 'pointer';
+            btn.style.borderRadius = '16px';
+            btn.style.border = '3px solid transparent';
+            btn.style.background = 'transparent';
+            btn.style.transition = 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            btn.style.boxSizing = 'border-box';
+            btn.style.zIndex = '25';
+
+            let circleDot = null;
+            if (opt.circle) {
+              circleDot = document.createElement('div');
+              circleDot.id = 'j1-gc-dot-' + opt.id;
+              circleDot.style.position = 'absolute';
+              circleDot.style.left = opt.circle.left + '%';
+              circleDot.style.top = opt.circle.top + '%';
+              circleDot.style.width = '3.8%';
+              circleDot.style.height = '3.8%';
+              circleDot.style.transform = 'translate(-50%, -50%)';
+              circleDot.style.borderRadius = '50%';
+              circleDot.style.pointerEvents = 'none';
+              circleDot.style.display = 'flex';
+              circleDot.style.alignItems = 'center';
+              circleDot.style.justifyContent = 'center';
+              circleDot.style.zIndex = '26';
+              imgContainer.appendChild(circleDot);
+            }
+
+            btn.onclick = () => {
+              if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                try { window.SoundSystem.playClick(); } catch (_) {}
+              }
+
+              const group = activity.groups ? activity.groups.find(g => g.includes(opt.id)) : null;
+
+              if (group) {
+                group.forEach(id => {
+                  if (id !== opt.id) {
+                    this.currentActivityState.selected.delete(id);
+                    const otherBtn = document.getElementById('j1-gc-opt-' + id);
+                    if (otherBtn) {
+                      otherBtn.style.border = '3px solid transparent';
+                      otherBtn.style.background = 'transparent';
+                    }
+                    const otherDot = document.getElementById('j1-gc-dot-' + id);
+                    if (otherDot) otherDot.innerHTML = '';
+                  }
+                });
+              }
+
+              if (this.currentActivityState.selected.has(opt.id)) {
+                this.currentActivityState.selected.delete(opt.id);
+                btn.style.border = '3px solid transparent';
+                btn.style.background = 'transparent';
+                if (circleDot) circleDot.innerHTML = '';
+              } else {
+                this.currentActivityState.selected.add(opt.id);
+                btn.style.border = '3px solid #16a34a';
+                btn.style.background = 'rgba(22, 163, 74, 0.12)';
+                if (circleDot) {
+                  circleDot.innerHTML = '<div style="width: 70%; height: 70%; background: #16a34a; border-radius: 50%; box-shadow: 0 0 8px rgba(22, 163, 74, 0.6);"></div>';
+                }
+                btn.animate([{ transform: 'scale(0.97)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }], { duration: 200 });
+              }
+            };
+
+            imgContainer.appendChild(btn);
+          });
+        }
+
         wrapper.appendChild(imgContainer);
 
         // Add UI components on top if needed
@@ -15042,10 +15467,71 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           let correctPairs = 0;
           let wrongPair = false;
           state.lines.forEach(pair => {
-            if (activity.matches[pair.l] === pair.r) correctPairs++;
+            const target = activity.matches[pair.l];
+            const isPairValid = Array.isArray(target) ? target.includes(pair.r) : target === pair.r;
+            if (isPairValid) correctPairs++;
             else wrongPair = true;
           });
           if (!wrongPair && correctPairs === Object.keys(activity.matches).length) isCorrect = true;
+        }
+        else if (activity.type === 'j1-reorder') {
+          let allCorrect = true;
+          const reorderStates = state.reorder || [];
+          activity.sentences.forEach(s => {
+            const st = reorderStates.find(item => item.id === s.id);
+            if (!st) { allCorrect = false; return; }
+            const pickedStr = st.picked.join(',');
+            const correctStr = s.correctOrder.join(',');
+            const altStr = s.altOrder ? s.altOrder.join(',') : null;
+            if (pickedStr !== correctStr && pickedStr !== altStr) {
+              allCorrect = false;
+            }
+          });
+          if (allCorrect) isCorrect = true;
+        }
+        else if (activity.type === 'j1-produce') {
+          const normalize = str => (str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[.,!?;:'"’\-\s]+/g, ' ')
+            .trim();
+
+          const inputs = state.produce || [];
+          const normInputs = inputs.map(normalize).filter(Boolean);
+
+          if (normInputs.length >= 3) {
+            const uniqueInputs = new Set(normInputs);
+            if (uniqueInputs.size >= 3) {
+              const matchedIndices = new Set();
+              normInputs.forEach(inp => {
+                activity.validSentences.forEach((validGroup, gIdx) => {
+                  if (validGroup.some(pattern => {
+                    const normPat = normalize(pattern);
+                    return inp === normPat || inp.includes(normPat) || normPat.includes(inp);
+                  })) {
+                    matchedIndices.add(gIdx);
+                  }
+                });
+              });
+              if (matchedIndices.size >= 3) {
+                isCorrect = true;
+              }
+            }
+          }
+        }
+        else if (activity.type === 'grouped-choice') {
+          let allGroupsCorrect = true;
+          activity.groups.forEach(group => {
+            const selectedInGroup = group.filter(id => state.selected.has(id));
+            if (selectedInGroup.length !== 1) {
+              allGroupsCorrect = false;
+            } else {
+              const opt = activity.options.find(o => o.id === selectedInGroup[0]);
+              if (!opt || !opt.correct) allGroupsCorrect = false;
+            }
+          });
+          if (allGroupsCorrect) isCorrect = true;
         }
         else if (activity.type === 'sentence') {
           const normalize = str => (str || '')

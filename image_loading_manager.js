@@ -49,6 +49,10 @@
       'journe 1/4.png',
       'journe 1/5.png',
       'journe 1/6.png',
+      'journe 1/7.png',
+      'journe 1/8.png',
+      'journe 1/9.png',
+      'journe 1/10.png',
       'journe 1/end journe 1.png'
     ],
     2: [
