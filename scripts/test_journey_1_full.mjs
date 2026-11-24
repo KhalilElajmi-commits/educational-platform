@@ -176,8 +176,8 @@ async function run() {
     await sleep(600);
     await takeScreenshot('j1_act7_reorder_solved.png');
 
-    // 4. Test Activity 8 (9.png - Produce sentences)
-    console.log("Phase 4: Navigating to Activity 8 (9.png - Produce sentences)...");
+    // 4. Test Activity 8 (9.png - Produce sentences / click-to-place word ordering)
+    console.log("Phase 4: Navigating to Activity 8 (9.png - Click-to-order word placement)...");
     await evalCode(`
       window.ExerciseSystem.currentExIndex = 8;
       window.ExerciseSystem.loadJourney1Activity();
@@ -189,23 +189,62 @@ async function run() {
       return {
         type: act ? act.type : null,
         src: act ? act.src : null,
-        inputs: document.querySelectorAll('[id^="j1-produce-input-"]').length
+        lines: document.querySelectorAll('[id^="j1-produce-line-"]').length,
+        words: document.querySelectorAll('[id^="j1-pword-"]').length
       };
     `);
     console.log("Activity 8 State:", act8State);
 
-    // Solve Activity 8 by setting inputs
-    console.log("Entering sentences into Activity 8...");
+    // Solve Activity 8 by clicking words in order
+    console.log("Placing words into the 3 sentence lines...");
     await evalCode(`
-      const inp0 = document.getElementById('j1-produce-input-0');
-      const inp1 = document.getElementById('j1-produce-input-1');
-      const inp2 = document.getElementById('j1-produce-input-2');
-      if (inp0) { inp0.value = "La maîtresse écrit au tableau."; inp0.dispatchEvent(new Event('input')); }
-      if (inp1) { inp1.value = "Sami lit un livre."; inp1.dispatchEvent(new Event('input')); }
-      if (inp2) { inp2.value = "Les élèves écoutent la maîtresse."; inp2.dispatchEvent(new Event('input')); }
+      // Line 1: La maîtresse (w7) + écrit (w4) + au tableau (w1)
+      const line0 = document.getElementById('j1-produce-line-0');
+      if (line0) line0.click();
+      ['w7', 'w4', 'w1'].forEach(id => {
+        const btn = document.getElementById('j1-pword-' + id);
+        if (btn) btn.click();
+      });
+
+      // Line 2: Sami (w6) + lit (w3) + un livre (w5)
+      const line1 = document.getElementById('j1-produce-line-1');
+      if (line1) line1.click();
+      ['w6', 'w3', 'w5'].forEach(id => {
+        const btn = document.getElementById('j1-pword-' + id);
+        if (btn) btn.click();
+      });
+
+      // Line 3: Les élèves (w8) + écoutent (w9) + la maîtresse (w2)
+      const line2 = document.getElementById('j1-produce-line-2');
+      if (line2) line2.click();
+      ['w8', 'w9', 'w2'].forEach(id => {
+        const btn = document.getElementById('j1-pword-' + id);
+        if (btn) btn.click();
+      });
     `);
     await sleep(600);
     await takeScreenshot('j1_act8_produce_filled.png');
+
+    // Validate Activity 8
+    console.log("Validating Activity 8...");
+    const val8Res = await evalCode(`
+      const act = window.ExerciseSystem.currentActivity;
+      window.ExerciseSystem.validateJourney1Activity(act);
+      return {
+        modalShow: !!(document.getElementById('j1-success-modal') || document.querySelector('.j1-success-modal')),
+        produceState: window.ExerciseSystem.currentActivityState.produce.map(arr => arr.map(w => w.text).join(' '))
+      };
+    `);
+    console.log("Activity 8 validation result:", val8Res);
+    await sleep(600);
+    await takeScreenshot('j1_act8_success_modal.png');
+
+    // Dismiss modal to proceed
+    await evalCode(`
+      const modal = document.getElementById('j1-success-modal') || document.querySelector('.j1-success-modal');
+      if (modal) modal.remove();
+    `);
+    await sleep(400);
 
     // 5. Test Activity 9 (10.png - Grouped choice)
     console.log("Phase 5: Navigating to Activity 9 (10.png - Grouped choice)...");
@@ -242,12 +281,19 @@ async function run() {
       const act = window.ExerciseSystem.currentActivity;
       window.ExerciseSystem.validateJourney1Activity(act);
       return {
-        modalShow: !!document.querySelector('.continuer-modal.show')
+        modalShow: !!(document.getElementById('j1-success-modal') || document.querySelector('.j1-success-modal'))
       };
     `);
     console.log("Validation result (modal shown):", val9Res);
     await sleep(600);
     await takeScreenshot('j1_act9_success_modal.png');
+
+    // Dismiss modal
+    await evalCode(`
+      const modal = document.getElementById('j1-success-modal') || document.querySelector('.j1-success-modal');
+      if (modal) modal.remove();
+    `);
+    await sleep(400);
 
     // 6. Test Final Celebration screen (end journe 1.png)
     console.log("Phase 6: Navigating to Final Celebration (index 10)...");
