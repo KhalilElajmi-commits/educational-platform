@@ -85,6 +85,105 @@ async function run() {
     // Take screenshot of Activity 0
     await takeScreenshot('j1_act0_intro.png');
 
+    // 1b. Test Activity 2 (3.png - Drawing script and cursive Z)
+    console.log("Phase 1b: Navigating to Activity 2 (3.png - Drawing)...");
+    await evalCode(`
+      window.ExerciseSystem.currentExIndex = 2;
+      window.ExerciseSystem.loadJourney1Activity();
+    `);
+    await sleep(800);
+
+    // Verify gibberish fails
+    console.log("Testing gibberish rejection on Activity 2...");
+    const gibberishTest = await evalCode(`
+      const scriptState = window.ExerciseSystem.currentActivityState.drawings['script_z'];
+      const cursiveState = window.ExerciseSystem.currentActivityState.drawings['cursive_z'];
+      // Random circle
+      const circlePts = [];
+      for (let i = 0; i < 30; i++) {
+        const a = (i / 30) * Math.PI * 2;
+        circlePts.push({ x: 0.45 + 0.16 * Math.cos(a), y: 0.55 + 0.16 * Math.sin(a), nx: 0.45 + 0.16 * Math.cos(a), ny: 0.55 + 0.16 * Math.sin(a) });
+      }
+      scriptState.strokes = [circlePts];
+      cursiveState.strokes = [[{ x: 0.3, y: 0.5, nx: 0.3, ny: 0.5 }, { x: 0.6, y: 0.5, nx: 0.6, ny: 0.5 }]];
+      const act = window.ExerciseSystem.currentActivity;
+      window.ExerciseSystem.validateJourney1Activity(act);
+      return {
+        modalShown: !!document.getElementById('j1-success-modal'),
+        scriptPassed: scriptState.passed,
+        cursivePassed: cursiveState.passed
+      };
+    `);
+    console.log("Gibberish rejection result:", gibberishTest);
+
+    // Now test valid drawing
+    console.log("Testing valid handwriting recognition on Activity 2...");
+    const validDrawTest = await evalCode(`
+      const scriptState = window.ExerciseSystem.currentActivityState.drawings['script_z'];
+      const cursiveState = window.ExerciseSystem.currentActivityState.drawings['cursive_z'];
+      const SCRIPT_TEMPLATE = [
+        { x: 0.300, y: 0.388 }, { x: 0.365, y: 0.388 }, { x: 0.430, y: 0.388 }, { x: 0.495, y: 0.388 }, { x: 0.560, y: 0.388 },
+        { x: 0.510, y: 0.450 }, { x: 0.460, y: 0.515 }, { x: 0.410, y: 0.580 }, { x: 0.360, y: 0.645 }, { x: 0.310, y: 0.702 },
+        { x: 0.375, y: 0.702 }, { x: 0.440, y: 0.702 }, { x: 0.505, y: 0.702 }, { x: 0.570, y: 0.702 }
+      ];
+      const CURSIVE_TEMPLATE = [
+        { x: 0.345, y: 0.445 }, { x: 0.388, y: 0.385 }, { x: 0.450, y: 0.385 }, { x: 0.540, y: 0.385 }, { x: 0.495, y: 0.465 },
+        { x: 0.455, y: 0.550 }, { x: 0.525, y: 0.575 }, { x: 0.455, y: 0.650 }, { x: 0.380, y: 0.725 }, { x: 0.335, y: 0.820 },
+        { x: 0.390, y: 0.895 }, { x: 0.485, y: 0.845 }, { x: 0.535, y: 0.710 }, { x: 0.560, y: 0.620 }, { x: 0.610, y: 0.540 },
+        { x: 0.665, y: 0.475 }
+      ];
+      scriptState.strokes = [SCRIPT_TEMPLATE.map(p => ({ x: p.x, y: p.y, nx: p.x, ny: p.y }))];
+      cursiveState.strokes = [CURSIVE_TEMPLATE.map(p => ({ x: p.x, y: p.y, nx: p.x, ny: p.y }))];
+      const act = window.ExerciseSystem.currentActivity;
+      window.ExerciseSystem.validateJourney1Activity(act);
+      return {
+        modalShown: !!document.getElementById('j1-success-modal'),
+        scriptPassed: scriptState.passed,
+        cursivePassed: cursiveState.passed
+      };
+    `);
+    console.log("Valid handwriting result:", validDrawTest);
+    await sleep(400);
+    // Dismiss modal to continue test suite
+    await evalCode(`
+      const m = document.getElementById('j1-success-modal');
+      if (m) m.remove();
+    `);
+    await sleep(400);
+
+    // 1c. Test Activity 5 (6.png - Sentence construction)
+    console.log("Phase 1c: Navigating to Activity 5 (6.png - Sentence)...");
+    await evalCode(`
+      window.ExerciseSystem.currentExIndex = 5;
+      window.ExerciseSystem.loadJourney1Activity();
+    `);
+    await sleep(800);
+
+    // Click words in order: "Au souk" "Aziza" "achète" "du raisin" "et" "des fraises" "."
+    const sentIndices = [0, 1, 3, 2, 4, 6, 5];
+    for (const idx of sentIndices) {
+      await evalCode(`
+        const btn = document.getElementById('j1-sent-lbl-${idx}');
+        if (btn) btn.click();
+      `);
+      await sleep(100);
+    }
+    const sentVal = await evalCode(`
+      const valWrap = document.getElementById('j1-val-btn-wrapper');
+      if (valWrap) valWrap.click();
+      return {
+        sentence: window.ExerciseSystem.currentActivityState.sentence,
+        modalShown: !!document.getElementById('j1-success-modal')
+      };
+    `);
+    console.log("Activity 5 (Sentence) validation result:", sentVal);
+    await sleep(400);
+    await evalCode(`
+      const m = document.getElementById('j1-success-modal');
+      if (m) m.remove();
+    `);
+    await sleep(400);
+
     // 2. Test Activity 6 (Activity 7: Relie les phrases)
     console.log("Phase 2: Navigating to Activity 6 (7.png - Match phrases)...");
     await evalCode(`
@@ -198,26 +297,20 @@ async function run() {
     // Solve Activity 8 by clicking words in order
     console.log("Placing words into the 3 sentence lines...");
     await evalCode(`
-      // Line 1: La maîtresse (w7) + écrit (w4) + au tableau (w1)
-      const line0 = document.getElementById('j1-produce-line-0');
-      if (line0) line0.click();
-      ['w7', 'w4', 'w1'].forEach(id => {
+      // Line 1 automatically receives Row 0 words: w5 (la maîtresse) + w6 (écrit) + w4 (au tableau)
+      ['w5', 'w6', 'w4'].forEach(id => {
         const btn = document.getElementById('j1-pword-' + id);
         if (btn) btn.click();
       });
 
-      // Line 2: Sami (w6) + lit (w3) + un livre (w5)
-      const line1 = document.getElementById('j1-produce-line-1');
-      if (line1) line1.click();
-      ['w6', 'w3', 'w5'].forEach(id => {
+      // Line 2 automatically receives Row 1 words: w9 (Sami) + w7 (lit) + w8 (un livre)
+      ['w9', 'w7', 'w8'].forEach(id => {
         const btn = document.getElementById('j1-pword-' + id);
         if (btn) btn.click();
       });
 
-      // Line 3: Les élèves (w8) + écoutent (w9) + la maîtresse (w2)
-      const line2 = document.getElementById('j1-produce-line-2');
-      if (line2) line2.click();
-      ['w8', 'w9', 'w2'].forEach(id => {
+      // Line 3 automatically receives Row 2 words: w11 (Les élèves) + w12 (écoutent) + w10 (La maîtresse)
+      ['w11', 'w12', 'w10'].forEach(id => {
         const btn = document.getElementById('j1-pword-' + id);
         if (btn) btn.click();
       });
@@ -273,6 +366,13 @@ async function run() {
       });
     `);
     await sleep(600);
+    const checkTicks = await evalCode(`
+      return ['q1_left', 'q2_right', 'q3_left', 'q4_left'].map(id => {
+        const tick = document.getElementById('j1-gc-tick-' + id);
+        return tick ? !!tick.querySelector('svg') : false;
+      });
+    `);
+    console.log("Checkmarks rendered in small boxes:", checkTicks);
     await takeScreenshot('j1_act9_grouped_choice_selected.png');
 
     // Validate Activity 9
