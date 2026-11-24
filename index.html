@@ -13944,6 +13944,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               {
                 id: 's1',
                 num: '1.',
+                translation: 'Every morning, I go to school.',
                 words: [
                   { id: 's1_w1', text: 'école', left: 29.5, top: 27.5, width: 8.5, height: 4.2 },
                   { id: 's1_w2', text: 'à', left: 39.8, top: 27.5, width: 4.5, height: 4.2 },
@@ -13954,12 +13955,13 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
                   { id: 's1_w7', text: 'Chaque', left: 78.5, top: 27.5, width: 12.5, height: 4.2 }
                 ],
                 correctOrder: ['s1_w7', 's1_w6', 's1_w4', 's1_w3', 's1_w2', 's1_w5', 's1_w1'],
-                altOrder: ['s1_w7', 's1_w6', 's1_w3', 's1_w4', 's1_w2', 's1_w5', 's1_w1'],
+                altOrder: ['s1_w4', 's1_w3', 's1_w2', 's1_w5', 's1_w1', 's1_w7', 's1_w6'],
                 displayBox: { left: 26.5, top: 33.2, width: 64.5, height: 4.6 }
               },
               {
                 id: 's2',
                 num: '2.',
+                translation: 'The teacher writes on the board.',
                 words: [
                   { id: 's2_w1', text: 'tableau', left: 29.5, top: 43.0, width: 12.5, height: 4.2 },
                   { id: 's2_w2', text: 'écrit', left: 44.5, top: 43.0, width: 8.0, height: 4.2 },
@@ -13973,6 +13975,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               {
                 id: 's3',
                 num: '3.',
+                translation: 'The students play in the playground/courtyard.',
                 words: [
                   { id: 's3_w1', text: 'cour', left: 29.5, top: 57.8, width: 9.5, height: 4.2 },
                   { id: 's3_w2', text: 'jouent', left: 40.0, top: 57.8, width: 11.5, height: 4.2 },
@@ -13987,6 +13990,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               {
                 id: 's4',
                 num: '4.',
+                translation: 'In the evening, I pack/prepare my schoolbag.',
                 words: [
                   { id: 's4_w1', text: 'cartable', left: 29.5, top: 72.8, width: 12.5, height: 4.2 },
                   { id: 's4_w2', text: 'prépare', left: 44.5, top: 72.8, width: 11.5, height: 4.2 },
@@ -13996,6 +14000,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
                   { id: 's4_w6', text: 'je', left: 82.5, top: 72.8, width: 5.5, height: 4.2 }
                 ],
                 correctOrder: ['s4_w5', 's4_w4', 's4_w6', 's4_w2', 's4_w3', 's4_w1'],
+                altOrder: ['s4_w6', 's4_w2', 's4_w3', 's4_w1', 's4_w5', 's4_w4'],
                 displayBox: { left: 26.5, top: 78.4, width: 64.5, height: 4.6 }
               }
             ],
@@ -14989,6 +14994,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
 
             const disp = document.createElement('div');
             disp.id = 'j1-reorder-disp-' + s.id;
+            disp.title = s.translation ? s.translation : '';
             disp.style.position = 'absolute';
             disp.style.left = s.displayBox.left + '%';
             disp.style.top = s.displayBox.top + '%';
