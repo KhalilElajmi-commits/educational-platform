@@ -61,6 +61,9 @@
       'journe 2/3.png',
       'journe 2/4.png',
       'journe 2/5.png',
+      'journe 2/6.png',
+      'journe 2/7.png',
+      'journe 2/8.png',
       'journe 2/end journe 2.png'
     ],
     3: [
@@ -69,36 +72,51 @@
       'JOURNE 3/3.png',
       'JOURNE 3/4.png',
       'JOURNE 3/5.png',
+      'JOURNE 3/6.png',
+      'JOURNE 3/7.png',
+      'JOURNE 3/8.png',
+      'JOURNE 3/9.png',
+      'JOURNE 3/10.png',
+      'JOURNE 3/11.png',
+      'JOURNE 3/12.png',
+      'JOURNE 3/13.png',
       'JOURNE 3/end journe 3.png'
     ],
     4: [
-      'journe 4/1.png',
+      'journe 4/1.webp',
       'journe 4/2.png',
       'journe 4/3.png',
       'journe 4/4.png',
       'journe 4/5.png',
+      'journe 4/6.png',
+      'journe 4/7.png',
+      'journe 4/8.png',
       'journe 4/end pop up.png'
     ],
     5: [
-      'journe 5/1.png',
-      'journe 5/2.png',
-      'journe 5/3.png',
-      'journe 5/4.png',
-      'journe 5/5.png',
+      'journe 5/11.png',
+      'journe 5/22.png',
+      'journe 5/33.png',
+      'journe 5/44.png',
+      'journe 5/55.png',
+      'journe 5/66.png',
+      'journe 5/77.png',
+      'journe 5/88.png',
+      'journe 5/99.png',
       'journe 5/end popup.png'
     ],
     6: [
-      'journe 6/1.png',
-      'journe 6/2.png',
-      'journe 6/3.png',
-      'journe 6/4.png',
+      'journe 6/1.webp',
+      'journe 6/2.webp',
+      'journe 6/3.webp',
+      'journe 6/4.webp',
       'journe 6/5.png',
       'journe 6/7.png',
       'journe 6/6.png',
       'journe 6/popup end.png'
     ],
     7: [
-      'journe 7/1.png',
+      'journe 7/1.webp',
       'journe 7/end pop up.png'
     ],
     8: [
