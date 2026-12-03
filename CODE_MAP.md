@@ -31,7 +31,7 @@ window.ExerciseSystem.loadJourney1Activity();
 | Journey | Topic / Theme | Popups Definition | Loader Function | Validation Function | Activity Count |
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | **Journey 1** | Letter Z & School Activities | `index.html` ~L13967 | `loadJourney1Activity()` ~L13965 | `validateJourney1Activity()` ~L15852 | 11 activities |
-| **Journey 2** | Vocabulary & Syllables | `index.html` ~L16432 | `loadJourney2Activity()` ~L16431 | `validateJourney2Activity()` ~L17132 | 6 activities |
+| **Journey 2** | La nouvelle élève (Mariem) | `index.html` ~L16502 | `loadJourney2Activity()` ~L16501 | `validateJourney2Activity()` ~L17465 | 9 activities |
 | **Journey 3** | Reading & Grammar | `index.html` ~L18503 | `loadJourney3Activity()` ~L18502 | `validateJourney3Activity()` ~L19905 | 6 activities |
 | **Journey 4** | Sentences & Matching | `index.html` ~L20591 | `loadJourney4Activity()` ~L20590 | `validateJourney4Activity()` ~L21151 | 6 activities |
 | **Journey 5** | Comprehension & Production | `index.html` ~L21935 | `loadJourney5Activity()` ~L21934 | `validateJourney5Activity()` ~L22693 | 6 activities |

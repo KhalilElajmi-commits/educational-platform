@@ -1864,20 +1864,16 @@
       "journe 5/6d654db3-5144-4e84-89a8-d4c21ae26d3e_upscayl_2x_upscayl-standard-4x.png": "optimized/journe 5/6d654db3-5144-4e84-89a8-d4c21ae26d3e_upscayl_2x_upscayl-standard-4x.webp",
       "JOURNE 3/BACKGROUND JOURNE 3_upscayl_2x_upscayl-standard-4x.png": "optimized/JOURNE 3/BACKGROUND JOURNE 3_upscayl_2x_upscayl-standard-4x.webp",
       "journe 2/background journe 2_upscayl_2x_upscayl-standard-4x.png": "optimized/journe 2/background journe 2_upscayl_2x_upscayl-standard-4x.webp",
-      "journe 2/5.png": "optimized/journe 2/5.webp",
       "journe 8/2.png": "optimized/journe 8/2.webp",
       "JOURNE 3/1.png": "optimized/JOURNE 3/1.webp",
-      "journe 2/1.png": "optimized/journe 2/1.webp",
       "evalution/1.png": "optimized/evalution/1.webp",
       "evalution/2.png": "optimized/evalution/2.webp",
       "journe 7/2.png": "optimized/journe 7/2.webp",
       "evalution/3.png": "optimized/evalution/3.webp",
       "journe 8/1.png": "optimized/journe 8/1.webp",
-      "journe 2/2.png": "optimized/journe 2/2.webp",
       "journe 5/2.png": "optimized/journe 5/2.webp",
       "journe 7/4.png": "optimized/journe 7/4.webp",
       "journe 7/3.png": "optimized/journe 7/3.webp",
-      "journe 2/3.png": "optimized/journe 2/3.webp",
       "journe 4/1.png": "optimized/journe 4/1.webp",
       "journe 4/4.png": "optimized/journe 4/4.webp",
       "journe 8/3.png": "optimized/journe 8/3.webp",
@@ -1913,7 +1909,6 @@
       "journe 6/5.png": "optimized/journe 6/5.webp",
       "journe 8/FIRST POPUP.png": "optimized/journe 8/FIRST POPUP.webp",
       "journe 1/backbround of journe 1.png": "optimized/journe 1/backbround of journe 1.webp",
-      "journe 2/4.png": "optimized/journe 2/4.webp",
       "evalution/pop up evalution.png": "optimized/evalution/pop up evalution.webp",
       "evalution/id.png": "optimized/evalution/id.webp",
       "journe 8/4.png": "optimized/journe 8/4.webp",
@@ -3324,7 +3319,6 @@ Retourne UNIQUEMENT un objet JSON valide (aucun texte ni balise markdown en deho
       const s2 = String(sentence2 || "").trim();
 
       const model = await initFirebaseAiLogic();
-      const imagePart = await loadImageAsInlineData("journe 2/5.png");
       const prompt = buildJourney2Prompt(s1, s2);
       const contentPayload = imagePart ? [prompt, imagePart] : prompt;
 
@@ -16499,7 +16493,7 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
 
 
       loadJourney2Activity() {
-        const JOURNEY_2_POPUPS = ExerciseSystem.journey2Popups || (ExerciseSystem.journey2Popups = [
+        const JOURNEY_2_POPUPS = [
           {
             src: 'journe 2/1.png',
             type: 'info',
@@ -16507,123 +16501,144 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
               // Audio speaker button
               {
                 id: 'audio_btn',
-                left: 52.3,
+                left: 51.8,
                 top: 65.5,
-                width: 9.5,
-                height: 6.2,
+                width: 10.2,
+                height: 7.5,
                 action: 'audio',
                 audio: 'journe 2/story.mp3'
               },
               // C'est parti ! continue button
               {
                 id: 'start_btn',
-                left: 42.0,
-                top: 76.0,
-                width: 45.0,
-                height: 14.0,
+                left: 41.8,
+                top: 75.5,
+                width: 45.5,
+                height: 13.5,
                 action: 'next'
               }
             ],
             needsValidation: false,
-            valBtnPos: { left: 50, top: 92, width: 22 },
+            valBtnPos: { left: 50, top: 94, width: 22 },
             navPos: {
-              back: { top: '9.2%', left: '8.75%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
-              home: { top: '7.75%', left: '94.15%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' }
+              back: { top: '8.5%', left: '7.5%', transform: 'translate(-50%, -50%)', width: 'clamp(54px, 6.2vw, 80px)', height: 'clamp(54px, 6.2vw, 80px)' },
+              home: { top: '8.5%', left: '92.5%', transform: 'translate(-50%, -50%)', width: 'clamp(54px, 6.2vw, 80px)', height: 'clamp(54px, 6.2vw, 80px)' }
             }
           },
           {
             src: 'journe 2/2.png',
-            type: 'multiple-choice',
-            options: [
-              // Row 1 (Comment s'appelle la nouvelle élève ?) -> Caroline is correct
-              { id: 1, group: 1, left: 8.2, top: 30.0, width: 3.2, height: 3.1, box: { left: 6.2, top: 27.5, width: 28.0, height: 8.5 }, correct: false },
-              { id: 2, group: 1, left: 40.3, top: 30.4, width: 2.8, height: 2.7, box: { left: 37.0, top: 27.5, width: 28.0, height: 8.5 }, correct: true },
-              { id: 3, group: 1, left: 69.1, top: 30.4, width: 3.0, height: 2.9, box: { left: 67.0, top: 27.5, width: 28.0, height: 8.5 }, correct: false },
-              // Row 2 (Pourquoi le directeur accompagne-t-il Caroline dans la classe ?) -> Pour la présenter aux élèves is correct
-              { id: 4, group: 2, left: 8.1, top: 52.5, width: 3.3, height: 3.2, box: { left: 6.2, top: 49.0, width: 31.0, height: 10.5 }, correct: true },
-              { id: 5, group: 2, left: 40.9, top: 52.5, width: 3.3, height: 3.2, box: { left: 38.5, top: 49.0, width: 28.5, height: 10.5 }, correct: false },
-              { id: 6, group: 2, left: 70.9, top: 52.5, width: 3.2, height: 3.1, box: { left: 68.5, top: 49.0, width: 27.0, height: 10.5 }, correct: false },
-              // Row 3 (Que fait Caroline à la fin du texte ?) -> Elle se présente à ses camarades is correct
-              { id: 7, group: 3, left: 8.2, top: 72.1, width: 3.0, height: 2.9, box: { left: 6.2, top: 68.5, width: 28.0, height: 10.5 }, correct: false },
-              { id: 8, group: 3, left: 38.8, top: 72.4, width: 3.2, height: 3.1, box: { left: 36.5, top: 68.5, width: 32.0, height: 10.5 }, correct: true },
-              { id: 9, group: 3, left: 72.5, top: 72.3, width: 3.2, height: 3.1, box: { left: 70.5, top: 68.5, width: 25.0, height: 10.5 }, correct: false }
+            type: 'drag-drop',
+            targets: [
+              { id: 't1', left: 56.8, top: 23.2, width: 37.5, height: 8.8, expected: 'Mariem' },
+              { id: 't2', left: 56.8, top: 33.8, width: 37.5, height: 8.8, expected: 'Le directeur et la maîtresse' },
+              { id: 't3', left: 56.8, top: 44.4, width: 37.5, height: 8.8, expected: 'À l\'école' },
+              { id: 't4', left: 56.8, top: 55.1, width: 37.5, height: 8.8, expected: 'Contente' }
+            ],
+            draggables: [
+              { id: 'd1', text: 'Mariem', left: 10.7, top: 70.6, width: 18.8, height: 5.8 },
+              { id: 'd2', text: 'Le directeur et la maîtresse', left: 30.8, top: 70.0, width: 21.5, height: 6.9 },
+              { id: 'd3', text: 'À l\'école', left: 53.5, top: 70.6, width: 18.0, height: 5.8 },
+              { id: 'd4', text: 'Contente', left: 72.7, top: 70.6, width: 21.1, height: 5.8 }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 92, width: 22 },
-            navPos: {
-              back: { top: '8.25%', left: '0.95%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
-              home: { top: '7.4%', left: '94.8%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
-            }
+            valBtnPos: { left: 50, top: 92, width: 22 }
           },
           {
             src: 'journe 2/3.png',
-            type: 'multiple-choice',
-            resultBoxes: {
-              1: { left: 48.0, top: 26.1, width: 13.2, height: 3.6 },
-              2: { left: 42.9, top: 47.4, width: 14.2, height: 2.9 },
-              3: { left: 54.5, top: 67.2, width: 13.7, height: 3.4 }
-            },
-            options: [
-              // Row 1: "1. Le directeur ______ Caroline à la classe." -> présente is correct
-              { id: 1, group: 1, text: 'ferme', left: 28.6, top: 35.8, width: 2.5, height: 2.6, box: { left: 26.5, top: 33.2, width: 21.0, height: 8.5 }, correct: false },
-              { id: 2, group: 1, text: 'présente', left: 52.0, top: 35.3, width: 2.6, height: 2.6, box: { left: 50.2, top: 33.2, width: 20.8, height: 8.5 }, correct: true },
-              { id: 3, group: 1, text: 'dessine', left: 74.8, top: 35.5, width: 2.5, height: 2.4, box: { left: 73.0, top: 33.2, width: 20.5, height: 8.5 }, correct: false },
-              // Row 2: "2. Caroline ______ dans la classe." -> entre is correct
-              { id: 4, group: 2, text: 'dort', left: 28.4, top: 55.7, width: 2.7, height: 3.1, box: { left: 26.3, top: 53.6, width: 22.0, height: 8.5 }, correct: false },
-              { id: 5, group: 2, text: 'cuisine', left: 52.9, top: 55.7, width: 2.8, height: 2.8, box: { left: 50.8, top: 53.6, width: 20.5, height: 8.5 }, correct: false },
-              { id: 6, group: 2, text: 'entre', left: 76.1, top: 55.8, width: 2.4, height: 2.5, box: { left: 74.2, top: 53.6, width: 20.2, height: 8.5 }, correct: true },
-              // Row 3: "3. La nouvelle élève ______ à ses camarades." -> se présente is correct
-              { id: 7, group: 3, text: 'chante', left: 28.4, top: 75.4, width: 2.5, height: 2.7, box: { left: 26.3, top: 73.2, width: 22.0, height: 8.5 }, correct: false },
-              { id: 8, group: 3, text: 'nage', left: 52.1, top: 75.8, width: 2.7, height: 2.3, box: { left: 50.8, top: 73.2, width: 20.5, height: 8.5 }, correct: false },
-              { id: 9, group: 3, text: 'se présente', left: 74.8, top: 75.5, width: 2.6, height: 2.7, box: { left: 73.2, top: 73.2, width: 20.5, height: 8.5 }, correct: true }
+            type: 'order-numbers',
+            maxNum: 4,
+            boxes: [
+              { id: 'o1', left: 5.1, top: 30.8, width: 8.5, height: 6.6, rowBox: { left: 15.6, top: 29.5, width: 76.0, height: 9.5 }, expected: 4 },
+              { id: 'o2', left: 5.6, top: 43.0, width: 8.1, height: 6.2, rowBox: { left: 15.4, top: 40.5, width: 76.2, height: 11.4 }, expected: 1 },
+              { id: 'o3', left: 5.7, top: 54.5, width: 8.0, height: 6.7, rowBox: { left: 15.4, top: 53.0, width: 76.3, height: 9.8 }, expected: 2 },
+              { id: 'o4', left: 5.9, top: 66.4, width: 7.8, height: 6.5, rowBox: { left: 16.0, top: 64.4, width: 76.6, height: 11.0 }, expected: 3 }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 92, width: 22 },
-            navPos: {
-              back: { top: '9.2%', left: '2.05%', transform: 'translate(-50%, -50%)', width: 'clamp(58px, 6.8vw, 86px)', height: 'clamp(58px, 6.8vw, 86px)' },
-              home: { top: '8.55%', left: '97.05%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
-            }
+            valBtnPos: { left: 50, top: 92, width: 22 }
           },
           {
             src: 'journe 2/4.png',
             type: 'multiple-choice',
             options: [
-              // Row 1: "1. Caroline arrive au marché." -> 3 options (circle 3, 5, 6)
-              { id: 1, group: 1, text: 'Caroline arrive à la plage.', left: 20.5, top: 29.5, width: 2.2, height: 3.6, box: { left: 19.0, top: 26.5, width: 25.5, height: 9.0 }, correct: false },
-              { id: 2, group: 1, text: 'Caroline arrive à la gare.', left: 46.6, top: 29.7, width: 2.3, height: 3.4, box: { left: 45.0, top: 26.5, width: 25.5, height: 9.0 }, correct: false },
-              { id: 3, group: 1, text: 'Caroline arrive à l\'école.', left: 73.5, top: 29.7, width: 1.8, height: 3.4, box: { left: 71.5, top: 26.5, width: 25.5, height: 9.0 }, correct: true },
-
-              // Row 2: "2. Le directeur présente la maîtresse à Caroline." -> 3 options (circle 7, 8, 9)
-              { id: 4, group: 2, text: 'Le directeur présente Caroline aux parents.', left: 20.8, top: 49.3, width: 2.1, height: 3.6, box: { left: 19.0, top: 46.0, width: 25.5, height: 9.5 }, correct: false },
-              { id: 5, group: 2, text: 'Le directeur présente Caroline à la classe.', left: 47.1, top: 48.9, width: 2.0, height: 4.3, box: { left: 45.0, top: 46.0, width: 25.5, height: 9.5 }, correct: true },
-              { id: 6, group: 2, text: 'Le directeur présente les élèves au marché.', left: 73.5, top: 49.5, width: 2.0, height: 3.7, box: { left: 71.5, top: 46.0, width: 25.5, height: 9.5 }, correct: false },
-
-              // Row 3: "3. Caroline se présente à ses parents." -> 3 options (circle 10, 11, 12)
-              { id: 7, group: 3, text: 'Caroline se présente au directeur du marché.', left: 20.6, top: 68.5, width: 2.4, height: 3.9, box: { left: 19.0, top: 65.5, width: 25.5, height: 9.5 }, correct: false },
-              { id: 8, group: 3, text: 'Caroline se présente à ses camarades.', left: 46.9, top: 68.4, width: 2.2, height: 3.7, box: { left: 45.0, top: 65.5, width: 25.5, height: 9.5 }, correct: true },
-              { id: 9, group: 3, text: 'Caroline se présente au vendeur.', left: 73.4, top: 68.4, width: 2.1, height: 4.1, box: { left: 71.5, top: 65.5, width: 25.5, height: 9.5 }, correct: false }
+              // 1. Qui accompagne Mariem dans la classe ? -> Le directeur.
+              { id: 1, group: 1, left: 31.8, top: 36.2, width: 3.6, height: 3.1, box: { left: 30.8, top: 35.0, width: 20.0, height: 5.5 }, correct: false },
+              { id: 2, group: 1, left: 53.0, top: 36.2, width: 3.6, height: 3.1, box: { left: 52.0, top: 35.0, width: 22.5, height: 5.5 }, correct: true },
+              { id: 3, group: 1, left: 76.6, top: 36.2, width: 3.6, height: 3.1, box: { left: 75.5, top: 35.0, width: 20.0, height: 5.5 }, correct: false },
+              // 2. Comment se sent Mariem ? -> Contente.
+              { id: 4, group: 2, left: 32.0, top: 53.6, width: 3.6, height: 3.1, box: { left: 30.8, top: 52.4, width: 20.0, height: 5.5 }, correct: false },
+              { id: 5, group: 2, left: 53.0, top: 53.6, width: 3.6, height: 3.1, box: { left: 52.0, top: 52.4, width: 22.5, height: 5.5 }, correct: true },
+              { id: 6, group: 2, left: 76.6, top: 53.6, width: 3.6, height: 3.1, box: { left: 75.5, top: 52.4, width: 20.0, height: 5.5 }, correct: false },
+              // 3. Où se passe l'histoire ? -> À l'école.
+              { id: 7, group: 3, left: 31.6, top: 70.6, width: 3.6, height: 3.1, box: { left: 30.8, top: 69.4, width: 20.0, height: 5.5 }, correct: false },
+              { id: 8, group: 3, left: 53.0, top: 70.6, width: 3.6, height: 3.1, box: { left: 52.0, top: 69.4, width: 22.5, height: 5.5 }, correct: true },
+              { id: 9, group: 3, left: 76.6, top: 70.6, width: 3.6, height: 3.1, box: { left: 75.5, top: 69.4, width: 20.0, height: 5.5 }, correct: false }
             ],
             needsValidation: true,
-            valBtnPos: { left: 50, top: 92, width: 22 },
-            navPos: {
-              back: { top: '6.15%', left: '2.15%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' },
-              home: { top: '7.15%', left: '96.8%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
-            }
+            valBtnPos: { left: 50, top: 92, width: 22 }
           },
           {
             src: 'journe 2/5.png',
-            type: 'writing',
-            inputs: [
-              { id: 'j2-w1', left: 6.8, top: 58.7, width: 51.7, height: 4.6, num: '1.' },
-              { id: 'j2-w2', left: 6.8, top: 66.3, width: 51.8, height: 3.9, num: '2.' }
+            type: 'multiple-choice',
+            options: [
+              // 1. Mariem est une nouvelle élève. -> Vrai
+              { id: 1, group: 1, left: 62.3, top: 28.2, width: 3.4, height: 3.1, box: { left: 60.4, top: 25.5, width: 16.0, height: 7.4 }, correct: true },
+              { id: 2, group: 1, left: 79.5, top: 28.3, width: 3.4, height: 3.1, box: { left: 77.7, top: 25.5, width: 16.5, height: 7.4 }, correct: false },
+              // 2. La directrice présente Mariem à la classe. -> Faux
+              { id: 3, group: 2, left: 62.5, top: 40.6, width: 3.2, height: 2.9, box: { left: 60.4, top: 37.5, width: 16.0, height: 7.4 }, correct: false },
+              { id: 4, group: 2, left: 79.5, top: 40.6, width: 3.4, height: 3.1, box: { left: 77.7, top: 37.5, width: 16.5, height: 7.4 }, correct: true },
+              // 3. Mariem habite à Tunis. -> Faux
+              { id: 5, group: 3, left: 62.7, top: 52.2, width: 3.0, height: 2.7, box: { left: 60.4, top: 49.7, width: 16.0, height: 7.4 }, correct: false },
+              { id: 6, group: 3, left: 79.6, top: 52.3, width: 3.3, height: 3.1, box: { left: 77.7, top: 49.7, width: 16.5, height: 7.4 }, correct: true },
+              // 4. Mariem a dix ans. -> Faux
+              { id: 7, group: 4, left: 62.3, top: 63.9, width: 3.2, height: 2.9, box: { left: 60.4, top: 61.9, width: 16.0, height: 7.4 }, correct: false },
+              { id: 8, group: 4, left: 79.2, top: 63.7, width: 3.5, height: 3.2, box: { left: 77.7, top: 61.9, width: 16.5, height: 7.4 }, correct: true }
             ],
-            hintBox: { left: 61.6, top: 28.5, width: 31.5, height: 31.8 },
             needsValidation: true,
-            valBtnPos: { left: 50, top: 92, width: 22 },
-            navPos: {
-              back: { top: '6.55%', left: '1.7%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' },
-              home: { top: '5.1%', left: '93.3%', transform: 'translate(-50%, -50%)', width: 'clamp(65px, 7.6vw, 98px)', height: 'clamp(65px, 7.6vw, 98px)' }
-            }
+            valBtnPos: { left: 50, top: 92, width: 22 }
+          },
+          {
+            src: 'journe 2/6.png',
+            type: 'order-numbers',
+            maxNum: 3,
+            boxes: [
+              { id: 'o1', left: 11.7, top: 33.8, width: 8.6, height: 11.2, expected: 3 },
+              { id: 'o2', left: 11.7, top: 49.5, width: 8.6, height: 11.2, expected: 1 },
+              { id: 'o3', left: 11.7, top: 65.3, width: 8.6, height: 11.2, expected: 2 }
+            ],
+            needsValidation: true,
+            valBtnPos: { left: 50, top: 92, width: 22 }
+          },
+          {
+            src: 'journe 2/7.png',
+            type: 'match',
+            left: [
+              { id: 'l1', left: 4.1, top: 31.8, width: 41.2, height: 11.5, cx: 45.7, cy: 37.5 },
+              { id: 'l2', left: 4.1, top: 45.8, width: 41.2, height: 11.5, cx: 45.7, cy: 51.5 },
+              { id: 'l3', left: 4.1, top: 60.0, width: 41.2, height: 11.5, cx: 47.6, cy: 65.7 }
+            ],
+            right: [
+              { id: 'r1', left: 58.0, top: 31.8, width: 32.5, height: 11.5, cx: 56.1, cy: 37.5 },
+              { id: 'r2', left: 58.0, top: 45.8, width: 32.5, height: 11.5, cx: 56.1, cy: 51.5 },
+              { id: 'r3', left: 58.0, top: 59.5, width: 32.5, height: 14.0, cx: 56.6, cy: 65.7 }
+            ],
+            matches: { l1: 'r3', l2: 'r1', l3: 'r2' },
+            needsValidation: true,
+            valBtnPos: { left: 50, top: 92, width: 22 }
+          },
+          {
+            src: 'journe 2/8.png',
+            type: 'vocab-fill',
+            input: {
+              id: 'j2-vocab-1',
+              left: 27.5,
+              top: 57.5,
+              width: 39.5,
+              height: 11.5,
+              placeholder: 'synonyme...'
+            },
+            acceptedAnswers: ['heureuse', 'joyeuse', 'ravie', 'gaie', 'satisfaite', 'epanouie', 'enchantee'],
+            needsValidation: true,
+            valBtnPos: { left: 50, top: 92, width: 22 }
           },
           {
             src: 'journe 2/end journe 2.png',
@@ -16631,7 +16646,8 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             needsValidation: false,
             valBtnPos: { left: 50, top: 96 }
           }
-        ]);
+        ];
+        ExerciseSystem.journey2Popups = JOURNEY_2_POPUPS;
 
         const container = document.getElementById('exercise-content-area');
         container.innerHTML = '';
@@ -16918,7 +16934,245 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           });
         }
 
-        if (activity.type === 'match') {
+        if (activity.type === 'drag-drop' && Array.isArray(activity.targets) && Array.isArray(activity.draggables)) {
+          this.currentActivityState.dragDrop = {};
+          let selectedDrag = null;
+          const dragEls = {};
+          const targetEls = {};
+
+          const refreshDragUI = () => {
+            const usedIds = new Set(Object.values(this.currentActivityState.dragDrop).map(v => v.dragId));
+            activity.draggables.forEach(d => {
+              const el = dragEls[d.id];
+              if (!el) return;
+              if (usedIds.has(d.id)) {
+                el.style.opacity = '0.28';
+                el.style.pointerEvents = 'none';
+                el.style.boxShadow = 'none';
+              } else {
+                el.style.opacity = '1';
+                el.style.pointerEvents = 'auto';
+                el.style.boxShadow = (selectedDrag && selectedDrag.id === d.id)
+                  ? '0 0 0 3px #f59e0b, 0 4px 12px rgba(245, 158, 11, 0.45)'
+                  : 'none';
+              }
+            });
+          };
+
+          const placeInTarget = (target, dragItem) => {
+            if (!target || !dragItem) return;
+            // Remove dragItem from any previous target
+            Object.keys(this.currentActivityState.dragDrop).forEach(tid => {
+              if (this.currentActivityState.dragDrop[tid].dragId === dragItem.id) {
+                delete this.currentActivityState.dragDrop[tid];
+                if (targetEls[tid]) targetEls[tid].innerHTML = '';
+              }
+            });
+            this.currentActivityState.dragDrop[target.id] = { dragId: dragItem.id, text: dragItem.text };
+            const tEl = targetEls[target.id];
+            if (tEl) {
+              tEl.innerHTML = `<div style="width:94%;height:82%;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#e0f2fe 0%,#bae6fd 100%);border:2px solid #0284c7;border-radius:14px;color:#0c4a6e;font-family:'Quicksand','Nunito',sans-serif;font-weight:800;font-size:calc(var(--img-width, 700px) * 0.024);line-height:1.15;padding:2px 8px;box-shadow:0 3px 8px rgba(2,132,199,0.22);cursor:pointer;">${dragItem.text}</div>`;
+            }
+            selectedDrag = null;
+            refreshDragUI();
+          };
+
+          activity.targets.forEach(t => {
+            const tEl = document.createElement('div');
+            tEl.style.position = 'absolute';
+            tEl.style.left = t.left + '%';
+            tEl.style.top = t.top + '%';
+            tEl.style.width = t.width + '%';
+            tEl.style.height = t.height + '%';
+            tEl.style.display = 'flex';
+            tEl.style.alignItems = 'center';
+            tEl.style.justifyContent = 'center';
+            tEl.style.borderRadius = '16px';
+            tEl.style.cursor = 'pointer';
+            tEl.style.zIndex = '20';
+            tEl.style.transition = 'background 0.15s ease, box-shadow 0.15s ease';
+
+            tEl.ondragover = (e) => {
+              e.preventDefault();
+              tEl.style.background = 'rgba(56, 189, 248, 0.18)';
+            };
+            tEl.ondragleave = () => {
+              tEl.style.background = 'transparent';
+            };
+            tEl.ondrop = (e) => {
+              e.preventDefault();
+              tEl.style.background = 'transparent';
+              const dragId = e.dataTransfer.getData('text/plain');
+              const dragItem = activity.draggables.find(d => d.id === dragId);
+              if (dragItem) {
+                if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                  try { window.SoundSystem.playClick(); } catch (_) { }
+                }
+                placeInTarget(t, dragItem);
+              }
+            };
+            tEl.onclick = (e) => {
+              e.stopPropagation();
+              if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                try { window.SoundSystem.playClick(); } catch (_) { }
+              }
+              if (selectedDrag) {
+                placeInTarget(t, selectedDrag);
+              } else if (this.currentActivityState.dragDrop[t.id]) {
+                delete this.currentActivityState.dragDrop[t.id];
+                tEl.innerHTML = '';
+                refreshDragUI();
+              }
+            };
+            targetEls[t.id] = tEl;
+            imgContainer.appendChild(tEl);
+          });
+
+          activity.draggables.forEach(d => {
+            const dEl = document.createElement('div');
+            dEl.draggable = true;
+            dEl.style.position = 'absolute';
+            dEl.style.left = d.left + '%';
+            dEl.style.top = d.top + '%';
+            dEl.style.width = d.width + '%';
+            dEl.style.height = d.height + '%';
+            dEl.style.borderRadius = '14px';
+            dEl.style.cursor = 'grab';
+            dEl.style.zIndex = '22';
+            dEl.style.transition = 'transform 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease';
+            dEl.title = 'Glisse ou clique pour placer : ' + d.text;
+
+            dEl.ondragstart = (e) => {
+              e.dataTransfer.setData('text/plain', d.id);
+              selectedDrag = d;
+              refreshDragUI();
+            };
+            dEl.onclick = (e) => {
+              e.stopPropagation();
+              if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                try { window.SoundSystem.playClick(); } catch (_) { }
+              }
+              selectedDrag = (selectedDrag && selectedDrag.id === d.id) ? null : d;
+              refreshDragUI();
+            };
+            dragEls[d.id] = dEl;
+            imgContainer.appendChild(dEl);
+          });
+        }
+
+        if (activity.type === 'order-numbers' && Array.isArray(activity.boxes)) {
+          this.currentActivityState.orderValues = {};
+          const maxNum = activity.maxNum || activity.boxes.length;
+
+          activity.boxes.forEach(box => {
+            this.currentActivityState.orderValues[box.id] = '';
+            const boxEl = document.createElement('div');
+            boxEl.id = 'j2-order-' + box.id;
+            boxEl.style.position = 'absolute';
+            boxEl.style.left = box.left + '%';
+            boxEl.style.top = box.top + '%';
+            boxEl.style.width = box.width + '%';
+            boxEl.style.height = box.height + '%';
+            boxEl.style.border = 'none';
+            boxEl.style.borderRadius = '14px';
+            boxEl.style.background = 'rgba(255, 255, 255, 0.88)';
+            boxEl.style.display = 'flex';
+            boxEl.style.alignItems = 'center';
+            boxEl.style.justifyContent = 'center';
+            boxEl.style.fontFamily = "'Quicksand', 'Nunito', sans-serif";
+            boxEl.style.fontWeight = '900';
+            boxEl.style.fontSize = 'calc(var(--img-width, 700px) * 0.046)';
+            boxEl.style.color = '#1e3a8a';
+            boxEl.style.userSelect = 'none';
+            boxEl.style.caretColor = 'transparent';
+            boxEl.style.outline = 'none';
+            boxEl.style.cursor = 'pointer';
+            boxEl.style.zIndex = '22';
+            boxEl.style.boxShadow = 'inset 0 1px 4px rgba(0,0,0,0.08)';
+
+            const toggleOrderBox = () => {
+              if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') {
+                try { window.SoundSystem.playClick(); } catch (_) { }
+              }
+              const cur = parseInt(boxEl.textContent, 10);
+              if (!cur) {
+                const used = new Set(Object.values(this.currentActivityState.orderValues).map(v => parseInt(v, 10)).filter(Boolean));
+                let next = 1;
+                while (used.has(next) && next <= maxNum) next++;
+                if (next <= maxNum) {
+                  boxEl.textContent = String(next);
+                  this.currentActivityState.orderValues[box.id] = next;
+                }
+              } else {
+                boxEl.textContent = '';
+                this.currentActivityState.orderValues[box.id] = '';
+              }
+            };
+
+            boxEl.onclick = (e) => {
+              e.stopPropagation();
+              toggleOrderBox();
+            };
+
+            if (box.rowBox) {
+              const rowEl = document.createElement('div');
+              rowEl.style.position = 'absolute';
+              rowEl.style.left = box.rowBox.left + '%';
+              rowEl.style.top = box.rowBox.top + '%';
+              rowEl.style.width = box.rowBox.width + '%';
+              rowEl.style.height = box.rowBox.height + '%';
+              rowEl.style.cursor = 'pointer';
+              rowEl.style.borderRadius = '14px';
+              rowEl.style.zIndex = '20';
+              rowEl.onclick = (e) => {
+                e.stopPropagation();
+                toggleOrderBox();
+              };
+              imgContainer.appendChild(rowEl);
+            }
+            imgContainer.appendChild(boxEl);
+          });
+        }
+
+        if (activity.type === 'vocab-fill' && activity.input) {
+          const inp = activity.input;
+          const inputEl = document.createElement('input');
+          inputEl.type = 'text';
+          inputEl.id = inp.id;
+          inputEl.autocomplete = 'off';
+          inputEl.spellcheck = false;
+          inputEl.placeholder = inp.placeholder || 'Écris ici...';
+          inputEl.style.position = 'absolute';
+          inputEl.style.left = inp.left + '%';
+          inputEl.style.top = inp.top + '%';
+          inputEl.style.width = inp.width + '%';
+          inputEl.style.height = inp.height + '%';
+          inputEl.style.border = 'none';
+          inputEl.style.borderRadius = '10px';
+          inputEl.style.background = 'rgba(255, 255, 255, 0.9)';
+          inputEl.style.textAlign = 'center';
+          inputEl.style.fontFamily = "'Quicksand', 'Nunito', sans-serif";
+          inputEl.style.fontWeight = '800';
+          inputEl.style.fontSize = 'calc(var(--img-width, 700px) * 0.036)';
+          inputEl.style.color = '#1e3a8a';
+          inputEl.style.outline = 'none';
+          inputEl.style.zIndex = '22';
+          inputEl.onfocus = () => {
+            inputEl.style.boxShadow = '0 0 0 3px #38bdf8';
+          };
+          inputEl.onblur = () => {
+            inputEl.style.boxShadow = 'none';
+          };
+          inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              this.validateJourney2Activity(activity);
+            }
+          };
+          imgContainer.appendChild(inputEl);
+        }
+
+        if (activity.type === 'match' && Array.isArray(activity.left) && Array.isArray(activity.right)) {
           const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
           svg.style.position = 'absolute';
           svg.style.left = '0';
@@ -16944,19 +17198,34 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
             };
           };
 
-          activity.left.forEach(l => {
+          const MATCH_COLORS = ['#0284c7', '#059669', '#d97706', '#9333ea'];
+          const removeLineForLeft = (leftId) => {
+            this.currentActivityState.lines = this.currentActivityState.lines.filter(p => {
+              if (p.l === leftId) {
+                if (p.line && p.line.parentNode) p.line.remove();
+                return false;
+              }
+              return true;
+            });
+          };
+
+          activity.left.forEach((l, idx) => {
             const d = document.createElement('div');
             if (l.cx !== undefined) d.dataset.cx = l.cx;
             if (l.cy !== undefined) d.dataset.cy = l.cy;
+            const color = MATCH_COLORS[idx % MATCH_COLORS.length];
             d.style.position = 'absolute'; d.style.left = l.left + '%'; d.style.top = l.top + '%';
             d.style.width = l.width + '%'; d.style.height = l.height + '%';
-            d.style.cursor = 'pointer'; d.style.borderRadius = '10px'; d.style.border = '2px solid transparent';
+            d.style.cursor = 'pointer'; d.style.borderRadius = '16px'; d.style.border = '2px solid transparent';
+            d.style.zIndex = '20';
 
             d.onmousedown = (e) => {
+              e.stopPropagation();
+              removeLineForLeft(l.id);
               activeStartId = l.id;
               activeLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-              activeLine.setAttribute('stroke', '#facc15');
-              activeLine.setAttribute('stroke-width', '4');
+              activeLine.setAttribute('stroke', color);
+              activeLine.setAttribute('stroke-width', '5');
               activeLine.setAttribute('stroke-linecap', 'round');
               const center = getCenter(d);
               activeLine.setAttribute('x1', center.x + '%');
@@ -17214,6 +17483,29 @@ Fournis UNIQUEMENT un objet JSON valide, sans balises markdown ni texte en dehor
           });
           const totalValids = activity.options.filter(o => o.correct).length;
           if (!fail && validsFound === totalValids && totalValids > 0) isCorrect = true;
+        }
+        else if (activity.type === 'drag-drop') {
+          const dd = state.dragDrop || {};
+          isCorrect = Array.isArray(activity.targets) && activity.targets.length > 0 &&
+            activity.targets.every(t => dd[t.id] && dd[t.id].text === t.expected);
+        }
+        else if (activity.type === 'order-numbers') {
+          const vals = state.orderValues || {};
+          isCorrect = Array.isArray(activity.boxes) && activity.boxes.length > 0 &&
+            activity.boxes.every(b => parseInt(vals[b.id], 10) === b.expected);
+        }
+        else if (activity.type === 'vocab-fill') {
+          const inpEl = document.getElementById(activity.input.id);
+          const raw = (inpEl ? inpEl.value : '').trim().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (raw === 'contente') {
+            fb.style.display = 'block';
+            fb.textContent = "« Contente » est le mot souligné ! Trouve un synonyme (ex: heureuse, joyeuse, ravie).";
+            fb.style.color = '#fbbf24';
+            if (window.j1GentleShake) window.j1GentleShake(fb);
+            return;
+          }
+          isCorrect = Array.isArray(activity.acceptedAnswers) && activity.acceptedAnswers.includes(raw);
         }
         else if (activity.type === 'match') {
           let correctPairs = 0;
