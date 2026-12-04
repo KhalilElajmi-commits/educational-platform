@@ -33,10 +33,10 @@ window.ExerciseSystem.loadJourney1Activity();
 | **Journey 1** | Letter Z & School Activities | `index.html` ~L13967 | `loadJourney1Activity()` ~L13965 | `validateJourney1Activity()` ~L15852 | 11 activities |
 | **Journey 2** | La nouvelle élève (Mariem) | `index.html` ~L16502 | `loadJourney2Activity()` ~L16501 | `validateJourney2Activity()` ~L17465 | 9 activities |
 | **Journey 3** | Reading & Grammar | `index.html` ~L18503 | `loadJourney3Activity()` ~L18502 | `validateJourney3Activity()` ~L19905 | 6 activities |
-| **Journey 4** | Sentences & Matching | `index.html` ~L20591 | `loadJourney4Activity()` ~L20590 | `validateJourney4Activity()` ~L21151 | 6 activities |
-| **Journey 5** | Comprehension & Production | `index.html` ~L21935 | `loadJourney5Activity()` ~L21934 | `validateJourney5Activity()` ~L22693 | 6 activities |
-| **Journey 6** | Dialogue & Writing | `index.html` ~L9018 | `loadJourney6Activity()` ~L9016 | Inline / `validateCurrentActivity` | 8 activities |
-| **Journey 7** | Story Progression | `index.html` ~L10999 | `loadJourney7Activity()` ~L10997 | Inline / `validateCurrentActivity` | 2 activities |
+| **Journey 4** | Récit & La nouvelle élève | `index.html` ~L21325 | `loadJourney4Activity()` ~L21324 | `validateJourney4Activity()` ~L22186 | 14 activities |
+| **Journey 5** | Verbe être & Graphie g/gu | `index.html` ~L24779 | `loadJourney5Activity()` ~L24779 | `validateJourney5Activity()` ~L25538 | 15 activities |
+| **Journey 6** | Les deux amies | `index.html` ~L9180 | `loadJourney6Activity()` ~L9180 | Inline / `validateCurrentActivity` | 5 activities |
+| **Journey 7** | Mots croisés (Lexique scolaire) | `index.html` ~L12040 | `loadJourney7Activity()` ~L12040 | Inline / `j7-crossword-flex` | 2 activities |
 | **Journey 8** | Mastery Assessment | `index.html` ~L11850 | `loadJourney8Activity()` ~L11849 | Inline / `validateCurrentActivity` | 6 activities |
 
 ---
