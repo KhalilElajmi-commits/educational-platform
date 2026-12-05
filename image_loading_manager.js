@@ -88,7 +88,7 @@
       'journe 4/33.png',
       'journe 4/44.png',
       'journe 4/55.png',
-      'journe 4/1.webp',
+      'journe 4/1.jpg',
       'journe 4/2.png',
       'journe 4/3.png',
       'journe 4/4.png',
