@@ -25203,6 +25203,7 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
               { id: 'r6', text: 'rafe', left: 33.0, top: 72.1, width: 19.6, height: 8.6, dotX: 35.5, dotY: 76.4 }
             ],
             matches: { l1: 'r5', l2: 'r4', l3: 'r2', l4: 'r6', l5: 'r3', l6: 'r1' },
+            showAssembledWords: true,
             needsValidation: true,
             valBtnPos: { left: 50, top: 96, width: 20 }
           },
@@ -25934,6 +25935,29 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
           svg.innerHTML = defsHtml;
           imgContainer.appendChild(svg);
 
+          const assembledWordBoxes = {};
+          if (activity.showAssembledWords) {
+            activity.left.forEach((leftOpt, index) => {
+              const resultBox = document.createElement('div');
+              resultBox.style.position = 'absolute';
+              resultBox.style.left = '60.3%';
+              resultBox.style.top = (19.4 + index * 10.6) + '%';
+              resultBox.style.width = '20.0%';
+              resultBox.style.height = '8.6%';
+              resultBox.style.display = 'flex';
+              resultBox.style.alignItems = 'center';
+              resultBox.style.justifyContent = 'center';
+              resultBox.style.fontFamily = "'Quicksand', 'Nunito', sans-serif";
+              resultBox.style.fontSize = 'calc(var(--img-width, 700px) * 0.024)';
+              resultBox.style.fontWeight = '800';
+              resultBox.style.color = '#1e3a8a';
+              resultBox.style.pointerEvents = 'none';
+              resultBox.style.zIndex = '24';
+              assembledWordBoxes[leftOpt.id] = resultBox;
+              imgContainer.appendChild(resultBox);
+            });
+          }
+
           const previewPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           previewPath.setAttribute('fill', 'none');
           previewPath.setAttribute('stroke', '#38bdf8');
@@ -25980,6 +26004,7 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
               if (idx !== -1) {
                 const old = this.currentActivityState.lines[idx];
                 old.path && old.path.remove(); old.startDot && old.startDot.remove(); old.endDot && old.endDot.remove();
+                if (old.resultBox) old.resultBox.textContent = '';
                 this.currentActivityState.lines.splice(idx, 1);
               }
             };
@@ -26017,12 +26042,17 @@ Réponds UNIQUEMENT en JSON valide (sans markdown) avec ce format exact :
               if (e) e.stopPropagation();
               path.remove(); startDot.remove(); endDot.remove();
               const idx = this.currentActivityState.lines.findIndex(l => l.l === leftOpt.id && l.r === rightOpt.id);
-              if (idx !== -1) this.currentActivityState.lines.splice(idx, 1);
+              if (idx !== -1) {
+                const [removed] = this.currentActivityState.lines.splice(idx, 1);
+                if (removed.resultBox) removed.resultBox.textContent = '';
+              }
               updatePillStyles();
             };
             path.onclick = removeLine; startDot.onclick = removeLine; endDot.onclick = removeLine;
 
-            this.currentActivityState.lines.push({ l: leftOpt.id, r: rightOpt.id, path, startDot, endDot });
+            const resultBox = assembledWordBoxes[leftOpt.id] || null;
+            if (resultBox) resultBox.textContent = leftOpt.text + rightOpt.text;
+            this.currentActivityState.lines.push({ l: leftOpt.id, r: rightOpt.id, path, startDot, endDot, resultBox });
             updatePillStyles();
             if (window.SoundSystem && typeof window.SoundSystem.playClick === 'function') try { window.SoundSystem.playClick(); } catch (_) { }
             const fb = document.getElementById('j5-feedback');
